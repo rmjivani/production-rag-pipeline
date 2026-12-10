@@ -21,6 +21,7 @@ class Stage(StrEnum):
 class PipelineStatus(StrEnum):
     COMPLETE = "complete"
     INSUFFICIENT_EVIDENCE = "insufficient_evidence"
+    WEB_CONSENT_REQUIRED = "web_consent_required"
     INVALID_QUERY = "invalid_query"
     FAILED = "failed"
 

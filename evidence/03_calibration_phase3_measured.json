@@ -1,0 +1,910 @@
+{
+  "measured_at_utc": "2026-12-10T22:33:59.043930+00:00",
+  "embedding_model": "text-embedding-3-small",
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "index_chunk_count": 35,
+  "confidence_definition": "Sigmoid of the highest cross-encoder logit, or null for no candidates.",
+  "threshold_reports": [
+    {
+      "threshold": 0.3,
+      "in_domain_count": 12,
+      "out_of_domain_count": 12,
+      "false_positive_fallbacks": 0,
+      "false_negative_fallbacks": 0,
+      "false_positive_fallback_rate": 0.0,
+      "false_negative_fallback_rate": 0.0,
+      "confusion_matrix": {
+        "expected_internal": {
+          "actual_internal": 12,
+          "actual_web": 0
+        },
+        "expected_web": {
+          "actual_internal": 0,
+          "actual_web": 12
+        }
+      }
+    },
+    {
+      "threshold": 0.4,
+      "in_domain_count": 12,
+      "out_of_domain_count": 12,
+      "false_positive_fallbacks": 0,
+      "false_negative_fallbacks": 0,
+      "false_positive_fallback_rate": 0.0,
+      "false_negative_fallback_rate": 0.0,
+      "confusion_matrix": {
+        "expected_internal": {
+          "actual_internal": 12,
+          "actual_web": 0
+        },
+        "expected_web": {
+          "actual_internal": 0,
+          "actual_web": 12
+        }
+      }
+    },
+    {
+      "threshold": 0.5,
+      "in_domain_count": 12,
+      "out_of_domain_count": 12,
+      "false_positive_fallbacks": 0,
+      "false_negative_fallbacks": 0,
+      "false_positive_fallback_rate": 0.0,
+      "false_negative_fallback_rate": 0.0,
+      "confusion_matrix": {
+        "expected_internal": {
+          "actual_internal": 12,
+          "actual_web": 0
+        },
+        "expected_web": {
+          "actual_internal": 0,
+          "actual_web": 12
+        }
+      }
+    },
+    {
+      "threshold": 0.55,
+      "in_domain_count": 12,
+      "out_of_domain_count": 12,
+      "false_positive_fallbacks": 1,
+      "false_negative_fallbacks": 0,
+      "false_positive_fallback_rate": 0.08333333333333333,
+      "false_negative_fallback_rate": 0.0,
+      "confusion_matrix": {
+        "expected_internal": {
+          "actual_internal": 11,
+          "actual_web": 1
+        },
+        "expected_web": {
+          "actual_internal": 0,
+          "actual_web": 12
+        }
+      }
+    },
+    {
+      "threshold": 0.6,
+      "in_domain_count": 12,
+      "out_of_domain_count": 12,
+      "false_positive_fallbacks": 1,
+      "false_negative_fallbacks": 0,
+      "false_positive_fallback_rate": 0.08333333333333333,
+      "false_negative_fallback_rate": 0.0,
+      "confusion_matrix": {
+        "expected_internal": {
+          "actual_internal": 11,
+          "actual_web": 1
+        },
+        "expected_web": {
+          "actual_internal": 0,
+          "actual_web": 12
+        }
+      }
+    },
+    {
+      "threshold": 0.7,
+      "in_domain_count": 12,
+      "out_of_domain_count": 12,
+      "false_positive_fallbacks": 1,
+      "false_negative_fallbacks": 0,
+      "false_positive_fallback_rate": 0.08333333333333333,
+      "false_negative_fallback_rate": 0.0,
+      "confusion_matrix": {
+        "expected_internal": {
+          "actual_internal": 11,
+          "actual_web": 1
+        },
+        "expected_web": {
+          "actual_internal": 0,
+          "actual_web": 12
+        }
+      }
+    },
+    {
+      "threshold": 0.8,
+      "in_domain_count": 12,
+      "out_of_domain_count": 12,
+      "false_positive_fallbacks": 1,
+      "false_negative_fallbacks": 0,
+      "false_positive_fallback_rate": 0.08333333333333333,
+      "false_negative_fallback_rate": 0.0,
+      "confusion_matrix": {
+        "expected_internal": {
+          "actual_internal": 11,
+          "actual_web": 1
+        },
+        "expected_web": {
+          "actual_internal": 0,
+          "actual_web": 12
+        }
+      }
+    },
+    {
+      "threshold": 0.9,
+      "in_domain_count": 12,
+      "out_of_domain_count": 12,
+      "false_positive_fallbacks": 1,
+      "false_negative_fallbacks": 0,
+      "false_positive_fallback_rate": 0.08333333333333333,
+      "false_negative_fallback_rate": 0.0,
+      "confusion_matrix": {
+        "expected_internal": {
+          "actual_internal": 11,
+          "actual_web": 1
+        },
+        "expected_web": {
+          "actual_internal": 0,
+          "actual_web": 12
+        }
+      }
+    }
+  ],
+  "recommended_threshold": 0.5,
+  "selection_rule": "Minimize the sum of both error rates. Break ties by proximity to 0.55, then lower cutoff.",
+  "observations": [
+    {
+      "query": "What CPU, memory, and disk do Alder's Kubernetes worker nodes require?",
+      "expected_route": "INTERNAL_RAG",
+      "candidate_count": 20,
+      "confidence": 0.989890295688513,
+      "top_chunk": {
+        "chunk_id": "c4b45c187ad3796be6fa2bd1491cd03e31e0bcbe74aa097f17990d60cbde2ac0",
+        "text": "Fictional CloudResolve documentation | Kubernetes worker node standards | Worker node minimum system requirements\n\nGeneral-purpose Kubernetes worker nodes require at least 4 vCPU, 16 GiB RAM, and an 80 GiB encrypted gp3 root volume. The supported operating system is the platform team's Amazon Linux 2023 EKS-optimized image for the cluster's Kubernetes minor version. Nodes use containerd and cgroups v2. Standard general-purpose pools use x86_64. An approved ARM64 pool must use a separate image and node group, and teams must confirm that application images support ARM64 before placement. Kubelet reserves 500 millicores and 1 GiB for Kubernetes components plus 500 millicores and 1 GiB for system processes. Use allocatable capacity when planning workload requests.",
+        "source": {
+          "document": "02-kubernetes-workers.md",
+          "title": "Kubernetes worker node standards",
+          "section": "Worker node minimum system requirements"
+        },
+        "distance": 0.3157193064689636,
+        "original_rank": 1,
+        "raw_logit": 4.5840983390808105,
+        "normalized_score": 0.989890295688513,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 3366.4530420210212,
+      "routes_by_threshold": {
+        "0.3": "INTERNAL_RAG",
+        "0.4": "INTERNAL_RAG",
+        "0.5": "INTERNAL_RAG",
+        "0.55": "INTERNAL_RAG",
+        "0.6": "INTERNAL_RAG",
+        "0.7": "INTERNAL_RAG",
+        "0.8": "INTERNAL_RAG",
+        "0.9": "INTERNAL_RAG"
+      }
+    },
+    {
+      "query": "Which production subnets should the Kubernetes workers use?",
+      "expected_route": "INTERNAL_RAG",
+      "candidate_count": 20,
+      "confidence": 0.9941978283389186,
+      "top_chunk": {
+        "chunk_id": "ef19521f966522756e5ada22dc05d60456da66c49236d9855ff5dc35e5cba324",
+        "text": "Fictional CloudResolve documentation | Kubernetes worker node standards | Approved versions and scheduling\n\nProduction and staging use Kubernetes 1.33 with kubelets on the control plane's minor version. The eks-platform module at v5.2.0 configures managed node groups and passes private subnets from vpc-core. General workloads use the pool labeled workload=general. High-memory workloads request the approved workload=memory pool, which is tainted workload=memory:NoSchedule. Specify matching node affinity and tolerations for memory workloads. Critical services spread replicas across availability zones and set a PodDisruptionBudget consistent with their minimum healthy replica count. Production hot paths require three ready replicas across three zones when capacity and placement constraints allow.",
+        "source": {
+          "document": "02-kubernetes-workers.md",
+          "title": "Kubernetes worker node standards",
+          "section": "Approved versions and scheduling"
+        },
+        "distance": 0.4106608033180237,
+        "original_rank": 1,
+        "raw_logit": 5.143703937530518,
+        "normalized_score": 0.9941978283389186,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 544.6357908658683,
+      "routes_by_threshold": {
+        "0.3": "INTERNAL_RAG",
+        "0.4": "INTERNAL_RAG",
+        "0.5": "INTERNAL_RAG",
+        "0.55": "INTERNAL_RAG",
+        "0.6": "INTERNAL_RAG",
+        "0.7": "INTERNAL_RAG",
+        "0.8": "INTERNAL_RAG",
+        "0.9": "INTERNAL_RAG"
+      }
+    },
+    {
+      "query": "How can I verify that database subnets have no default internet route?",
+      "expected_route": "INTERNAL_RAG",
+      "candidate_count": 20,
+      "confidence": 0.9977929473116081,
+      "top_chunk": {
+        "chunk_id": "4634a768267b703839a4d0d0aebd31c672b6754a2f89a357a505f08ccf854d7e",
+        "text": "Fictional CloudResolve documentation | VPC provisioning and network isolation | Provisioning and acceptance checks\n\nUse the Terraform module vpc-core at v3.4.2 to provision the VPC, subnet route tables, flow logs, and private endpoints. The network stack writes the private subnet IDs to the environment's Terraform outputs for the Kubernetes stack. Apply in staging first for a change to shared module behavior. Before accepting a production apply, compare the planned and actual subnet associations, confirm each private subnet routes outbound traffic through the NAT gateway in its own zone, and confirm the database route tables have no default internet path. Verify that VPC Flow Logs are delivered to the central logging account. Record the outputs and acceptance checks in the change ticket.",
+        "source": {
+          "document": "01-networking.md",
+          "title": "VPC provisioning and network isolation",
+          "section": "Provisioning and acceptance checks"
+        },
+        "distance": 0.6003082990646362,
+        "original_rank": 2,
+        "raw_logit": 6.113887786865234,
+        "normalized_score": 0.9977929473116081,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 580.148542067036,
+      "routes_by_threshold": {
+        "0.3": "INTERNAL_RAG",
+        "0.4": "INTERNAL_RAG",
+        "0.5": "INTERNAL_RAG",
+        "0.55": "INTERNAL_RAG",
+        "0.6": "INTERNAL_RAG",
+        "0.7": "INTERNAL_RAG",
+        "0.8": "INTERNAL_RAG",
+        "0.9": "INTERNAL_RAG"
+      }
+    },
+    {
+      "query": "Which Terraform CLI and AWS provider versions does our infrastructure CI support?",
+      "expected_route": "INTERNAL_RAG",
+      "candidate_count": 20,
+      "confidence": 0.9987021483075099,
+      "top_chunk": {
+        "chunk_id": "37a99ae5db65fc5da58b2e88421d564ecfd0932dda0d1cc48228815a251d004e",
+        "text": "Fictional CloudResolve documentation | Terraform modules and compatibility | Supported CLI and provider matrix\n\nAlder Systems runs Terraform CLI 1.9.x in its infrastructure CI images. The root constraint is >= 1.9.0, < 1.10.0. CI and local development use the same pinned patch release from the repository tool manifest. The AWS provider constraint for supported roots is >= 5.70, < 6.0, with the exact provider build recorded in .terraform.lock.hcl. Commit provider lockfile changes with the corresponding module changes. CI initializes the workspace with terraform init -lockfile=readonly, which fails if a compatible locked provider is unavailable. Test a major provider or Terraform upgrade in a separate branch and staging environment before scheduling production adoption.",
+        "source": {
+          "document": "03-terraform.md",
+          "title": "Terraform modules and compatibility",
+          "section": "Supported CLI and provider matrix"
+        },
+        "distance": 0.2841956615447998,
+        "original_rank": 1,
+        "raw_logit": 6.645746231079102,
+        "normalized_score": 0.9987021483075099,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 613.3210000116378,
+      "routes_by_threshold": {
+        "0.3": "INTERNAL_RAG",
+        "0.4": "INTERNAL_RAG",
+        "0.5": "INTERNAL_RAG",
+        "0.55": "INTERNAL_RAG",
+        "0.6": "INTERNAL_RAG",
+        "0.7": "INTERNAL_RAG",
+        "0.8": "INTERNAL_RAG",
+        "0.9": "INTERNAL_RAG"
+      }
+    },
+    {
+      "query": "How do I restore our Terraform state from an older S3 version?",
+      "expected_route": "INTERNAL_RAG",
+      "candidate_count": 20,
+      "confidence": 0.9966645675665337,
+      "top_chunk": {
+        "chunk_id": "b49dfb573b7abd6b2e16fb47176f974710f4e30f2ea1322c28405c582cfa6c6b",
+        "text": "Fictional CloudResolve documentation | Terraform modules and compatibility | Drift and state recovery\n\nA scheduled read-only plan runs each weekday for production roots. Ticket unexpected drift and verify it with the owning team before applying. Bring approved console changes back into code through Terraform import blocks or configuration changes reviewed against a saved plan. Avoid manual state edits during an incident. When state restoration is necessary, freeze all related CI jobs, have two authorized operators review the current state and target version, then restore the known-good S3 version. Run a read-only plan after restoration before resuming applies. Only remove a stale lock after confirming its owner and that the original apply is no longer running.",
+        "source": {
+          "document": "03-terraform.md",
+          "title": "Terraform modules and compatibility",
+          "section": "Drift and state recovery"
+        },
+        "distance": 0.4466462731361389,
+        "original_rank": 2,
+        "raw_logit": 5.699811935424805,
+        "normalized_score": 0.9966645675665337,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 436.16283405572176,
+      "routes_by_threshold": {
+        "0.3": "INTERNAL_RAG",
+        "0.4": "INTERNAL_RAG",
+        "0.5": "INTERNAL_RAG",
+        "0.55": "INTERNAL_RAG",
+        "0.6": "INTERNAL_RAG",
+        "0.7": "INTERNAL_RAG",
+        "0.8": "INTERNAL_RAG",
+        "0.9": "INTERNAL_RAG"
+      }
+    },
+    {
+      "query": "When do we abort a production canary and revert the image digest?",
+      "expected_route": "INTERNAL_RAG",
+      "candidate_count": 20,
+      "confidence": 0.5238646242503368,
+      "top_chunk": {
+        "chunk_id": "db6a082d4bf2c362e484291fcbfab73606d7c7358f8c35118418829601c4f4bb",
+        "text": "Fictional CloudResolve documentation | Kubernetes worker node standards | Node image updates\n\nPublish a new node image to staging, create a canary node group in one zone, and run the synthetic workload suite for 30 minutes. Confirm that the node reaches Ready, pulls images from ECR, and serves health checks before enabling the image in the remaining zones. In production, introduce new capacity before cordoning and draining older nodes. Honor PodDisruptionBudgets and keep at least two healthy zones for critical services during maintenance. Stop the rollout when a workload falls below its minimum replica count or when the available IP or compute capacity would prevent recovery. Revert by selecting the previous known-good launch template version and recycling the new group in batches.",
+        "source": {
+          "document": "02-kubernetes-workers.md",
+          "title": "Kubernetes worker node standards",
+          "section": "Node image updates"
+        },
+        "distance": 0.5811914801597595,
+        "original_rank": 4,
+        "raw_logit": 0.09553108364343643,
+        "normalized_score": 0.5238646242503368,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 833.9093329850584,
+      "routes_by_threshold": {
+        "0.3": "INTERNAL_RAG",
+        "0.4": "INTERNAL_RAG",
+        "0.5": "INTERNAL_RAG",
+        "0.55": "WEB_FALLBACK",
+        "0.6": "WEB_FALLBACK",
+        "0.7": "WEB_FALLBACK",
+        "0.8": "WEB_FALLBACK",
+        "0.9": "WEB_FALLBACK"
+      }
+    },
+    {
+      "query": "What approvals do I need for the ProductionBreakGlass role?",
+      "expected_route": "INTERNAL_RAG",
+      "candidate_count": 20,
+      "confidence": 0.9941848226048836,
+      "top_chunk": {
+        "chunk_id": "88e4caba0292d7d26c7d37a28c567b5e12c61d269749357ab5d7eea997a18e99",
+        "text": "Fictional CloudResolve documentation | IAM and infrastructure security policies | Break-glass production access\n\nThe ProductionBreakGlass role is time-limited to a maximum 60-minute session. Request it through the incident commander and a Security Operations approver using the incident ticket. State the intended actions, target account, and expiry. Emergency access never exempts the operator from recording the actions taken. The incident commander closes the grant when the incident no longer requires it, and Security Operations reviews the related CloudTrail records within one business day. Follow the emergency workflow when the primary identity service is impaired and preserve the same audit trail.",
+        "source": {
+          "document": "05-iam-security.md",
+          "title": "IAM and infrastructure security policies",
+          "section": "Break-glass production access"
+        },
+        "distance": 0.3545895218849182,
+        "original_rank": 1,
+        "raw_logit": 5.141451835632324,
+        "normalized_score": 0.9941848226048836,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 740.7172091770917,
+      "routes_by_threshold": {
+        "0.3": "INTERNAL_RAG",
+        "0.4": "INTERNAL_RAG",
+        "0.5": "INTERNAL_RAG",
+        "0.55": "INTERNAL_RAG",
+        "0.6": "INTERNAL_RAG",
+        "0.7": "INTERNAL_RAG",
+        "0.8": "INTERNAL_RAG",
+        "0.9": "INTERNAL_RAG"
+      }
+    },
+    {
+      "query": "How do I assign an IAM role to a Kubernetes service account with v2.7.1?",
+      "expected_route": "INTERNAL_RAG",
+      "candidate_count": 20,
+      "confidence": 0.998917003092647,
+      "top_chunk": {
+        "chunk_id": "5c3dd6a5b793a94e65320eec7f23784dca7f000d48e1376ab1b4d8c73d8e1076",
+        "text": "Fictional CloudResolve documentation | IAM and infrastructure security policies | Workload roles and EKS Pod Identity\n\nUse iam-workload v2.7.1 to map a dedicated IAM role to a Kubernetes service account through an EKS Pod Identity association. Scope permissions to the required actions and resource ARNs. Do not grant application permissions to the Kubernetes worker instance profile. For a workload that reads one bucket prefix, restrict both the bucket and object statements to the required scope and use the approved endpoint policy. Keep separate roles for production and staging. Verify the deployed namespace and service account name against the association. Remove unused associations when decommissioning the workload.",
+        "source": {
+          "document": "05-iam-security.md",
+          "title": "IAM and infrastructure security policies",
+          "section": "Workload roles and EKS Pod Identity"
+        },
+        "distance": 0.40429747104644775,
+        "original_rank": 1,
+        "raw_logit": 6.826939582824707,
+        "normalized_score": 0.998917003092647,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 632.7803749591112,
+      "routes_by_threshold": {
+        "0.3": "INTERNAL_RAG",
+        "0.4": "INTERNAL_RAG",
+        "0.5": "INTERNAL_RAG",
+        "0.55": "INTERNAL_RAG",
+        "0.6": "INTERNAL_RAG",
+        "0.7": "INTERNAL_RAG",
+        "0.8": "INTERNAL_RAG",
+        "0.9": "INTERNAL_RAG"
+      }
+    },
+    {
+      "query": "How long do we keep VPC flow logs and application logs?",
+      "expected_route": "INTERNAL_RAG",
+      "candidate_count": 20,
+      "confidence": 0.9998761175698127,
+      "top_chunk": {
+        "chunk_id": "6a0be83ff73297a323245b34bb78af083ddd86fc84934ed40e8e798b5cd9eb1d",
+        "text": "Fictional CloudResolve documentation | Monitoring and incident response | Production logging and trace search\n\nApplication logs are retained for 30 days. VPC Flow Logs are retained for 90 days and CloudTrail for 365 days in the central logging account. Use the trace identifier, service, environment, and incident time window to correlate logs. Query only approved indexes through the read-only incident role. Do not paste raw customer payloads or credentials into the incident channel. For network triage, compare rejected flows with expected routes and security group scopes. Escalate missing logging or inconsistent time stamps so evidence gaps are documented.",
+        "source": {
+          "document": "06-monitoring-incidents.md",
+          "title": "Monitoring and incident response",
+          "section": "Production logging and trace search"
+        },
+        "distance": 0.32945799827575684,
+        "original_rank": 1,
+        "raw_logit": 8.996053695678711,
+        "normalized_score": 0.9998761175698127,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 616.1793749779463,
+      "routes_by_threshold": {
+        "0.3": "INTERNAL_RAG",
+        "0.4": "INTERNAL_RAG",
+        "0.5": "INTERNAL_RAG",
+        "0.55": "INTERNAL_RAG",
+        "0.6": "INTERNAL_RAG",
+        "0.7": "INTERNAL_RAG",
+        "0.8": "INTERNAL_RAG",
+        "0.9": "INTERNAL_RAG"
+      }
+    },
+    {
+      "query": "What is the response and update cadence for a SEV2 incident?",
+      "expected_route": "INTERNAL_RAG",
+      "candidate_count": 20,
+      "confidence": 0.9997279901349795,
+      "top_chunk": {
+        "chunk_id": "79e7d076c6ae9250a045a80cd6c555e30a5f3c2a75bbf61807f9b1ff2b7b3fe0",
+        "text": "Fictional CloudResolve documentation | Monitoring and incident response | Severity and response cadence\n\nSEV1 is a broad production outage or confirmed critical security incident. The initial responder acknowledges within five minutes, declares an incident commander, starts a coordination channel, and publishes updates every 15 minutes. SEV2 affects a limited customer segment or causes material degradation. Acknowledge within 15 minutes and publish updates every 30 minutes. The incident commander records severity, time of detection, responders, customer impact, and current mitigation. Security Operations joins confirmed or suspected security incidents and owns evidence handling.",
+        "source": {
+          "document": "06-monitoring-incidents.md",
+          "title": "Monitoring and incident response",
+          "section": "Severity and response cadence"
+        },
+        "distance": 0.26753413677215576,
+        "original_rank": 1,
+        "raw_logit": 8.209400177001953,
+        "normalized_score": 0.9997279901349795,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 695.6540418323129,
+      "routes_by_threshold": {
+        "0.3": "INTERNAL_RAG",
+        "0.4": "INTERNAL_RAG",
+        "0.5": "INTERNAL_RAG",
+        "0.55": "INTERNAL_RAG",
+        "0.6": "INTERNAL_RAG",
+        "0.7": "INTERNAL_RAG",
+        "0.8": "INTERNAL_RAG",
+        "0.9": "INTERNAL_RAG"
+      }
+    },
+    {
+      "query": "Which tags are required to allocate infrastructure costs?",
+      "expected_route": "INTERNAL_RAG",
+      "candidate_count": 20,
+      "confidence": 0.9943659267837575,
+      "top_chunk": {
+        "chunk_id": "68298d7615117622fb1dc1b4adc01deaa4c300046f3fd7278b5abacca86bc0e7",
+        "text": "Fictional CloudResolve documentation | Infrastructure billing and resource governance | Required tags and cost allocation\n\nTerraform-managed infrastructure resources must carry Environment, Service, Owner, and CostCenter tags for services that support tagging. Example values are Environment=prod, Service=payments-api, Owner=payments-platform, and CostCenter=CC-4102. Module inputs supply these tags at creation and CI checks that they are present on supported resources. Cost allocation uses the activated billing tags and groups missing tags under an unallocated cost category. Service owners review the monthly report and remediate unallocated charges within five business days. Data transfer and shared platform charges are reconciled through the shared cost policy.",
+        "source": {
+          "document": "07-governance-billing.md",
+          "title": "Infrastructure billing and resource governance",
+          "section": "Required tags and cost allocation"
+        },
+        "distance": 0.3109935522079468,
+        "original_rank": 1,
+        "raw_logit": 5.173272609710693,
+        "normalized_score": 0.9943659267837575,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 495.0502500869334,
+      "routes_by_threshold": {
+        "0.3": "INTERNAL_RAG",
+        "0.4": "INTERNAL_RAG",
+        "0.5": "INTERNAL_RAG",
+        "0.55": "INTERNAL_RAG",
+        "0.6": "INTERNAL_RAG",
+        "0.7": "INTERNAL_RAG",
+        "0.8": "INTERNAL_RAG",
+        "0.9": "INTERNAL_RAG"
+      }
+    },
+    {
+      "query": "What is the lifecycle policy for billable sandbox resources?",
+      "expected_route": "INTERNAL_RAG",
+      "candidate_count": 20,
+      "confidence": 0.9904239496292975,
+      "top_chunk": {
+        "chunk_id": "d806ef1c8b5f818b6b78483c09c06222c01cb03caa83aa35488cd53c433a6a6f",
+        "text": "Fictional CloudResolve documentation | Infrastructure billing and resource governance | Sandbox lifecycle and cleanup\n\nSandbox resources with persistent cost must carry an ExpiresOn tag in YYYY-MM-DD format. The default life is 14 days. A daily inventory flags resources expiring within three days and notifies the owner. The sandbox cleanup workflow requires owner confirmation before deleting data-bearing resources and logs an evidence record before applying changes. Approved exceptions carry a revised expiry and a named budget owner. The workflow never acts on production or staging. Keep only the snapshots needed for the approved experiment and delete unused endpoints and storage when the experiment closes.",
+        "source": {
+          "document": "07-governance-billing.md",
+          "title": "Infrastructure billing and resource governance",
+          "section": "Sandbox lifecycle and cleanup"
+        },
+        "distance": 0.342384397983551,
+        "original_rank": 1,
+        "raw_logit": 4.6388678550720215,
+        "normalized_score": 0.9904239496292975,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 588.8559999875724,
+      "routes_by_threshold": {
+        "0.3": "INTERNAL_RAG",
+        "0.4": "INTERNAL_RAG",
+        "0.5": "INTERNAL_RAG",
+        "0.55": "INTERNAL_RAG",
+        "0.6": "INTERNAL_RAG",
+        "0.7": "INTERNAL_RAG",
+        "0.8": "INTERNAL_RAG",
+        "0.9": "INTERNAL_RAG"
+      }
+    },
+    {
+      "query": "What causes the aurora borealis?",
+      "expected_route": "WEB_FALLBACK",
+      "candidate_count": 20,
+      "confidence": 1.5372509747303942e-05,
+      "top_chunk": {
+        "chunk_id": "79e7d076c6ae9250a045a80cd6c555e30a5f3c2a75bbf61807f9b1ff2b7b3fe0",
+        "text": "Fictional CloudResolve documentation | Monitoring and incident response | Severity and response cadence\n\nSEV1 is a broad production outage or confirmed critical security incident. The initial responder acknowledges within five minutes, declares an incident commander, starts a coordination channel, and publishes updates every 15 minutes. SEV2 affects a limited customer segment or causes material degradation. Acknowledge within 15 minutes and publish updates every 30 minutes. The incident commander records severity, time of detection, responders, customer impact, and current mitigation. Security Operations joins confirmed or suspected security incidents and owns evidence handling.",
+        "source": {
+          "document": "06-monitoring-incidents.md",
+          "title": "Monitoring and incident response",
+          "section": "Severity and response cadence"
+        },
+        "distance": 0.9427252411842346,
+        "original_rank": 19,
+        "raw_logit": -11.082914352416992,
+        "normalized_score": 1.5372509747303942e-05,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 467.0612090267241,
+      "routes_by_threshold": {
+        "0.3": "WEB_FALLBACK",
+        "0.4": "WEB_FALLBACK",
+        "0.5": "WEB_FALLBACK",
+        "0.55": "WEB_FALLBACK",
+        "0.6": "WEB_FALLBACK",
+        "0.7": "WEB_FALLBACK",
+        "0.8": "WEB_FALLBACK",
+        "0.9": "WEB_FALLBACK"
+      }
+    },
+    {
+      "query": "How do I bake sourdough bread without a Dutch oven?",
+      "expected_route": "WEB_FALLBACK",
+      "candidate_count": 20,
+      "confidence": 1.433874837016811e-05,
+      "top_chunk": {
+        "chunk_id": "4634a768267b703839a4d0d0aebd31c672b6754a2f89a357a505f08ccf854d7e",
+        "text": "Fictional CloudResolve documentation | VPC provisioning and network isolation | Provisioning and acceptance checks\n\nUse the Terraform module vpc-core at v3.4.2 to provision the VPC, subnet route tables, flow logs, and private endpoints. The network stack writes the private subnet IDs to the environment's Terraform outputs for the Kubernetes stack. Apply in staging first for a change to shared module behavior. Before accepting a production apply, compare the planned and actual subnet associations, confirm each private subnet routes outbound traffic through the NAT gateway in its own zone, and confirm the database route tables have no default internet path. Verify that VPC Flow Logs are delivered to the central logging account. Record the outputs and acceptance checks in the change ticket.",
+        "source": {
+          "document": "01-networking.md",
+          "title": "VPC provisioning and network isolation",
+          "section": "Provisioning and acceptance checks"
+        },
+        "distance": 0.9389469623565674,
+        "original_rank": 5,
+        "raw_logit": -11.152530670166016,
+        "normalized_score": 1.433874837016811e-05,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 512.8745420370251,
+      "routes_by_threshold": {
+        "0.3": "WEB_FALLBACK",
+        "0.4": "WEB_FALLBACK",
+        "0.5": "WEB_FALLBACK",
+        "0.55": "WEB_FALLBACK",
+        "0.6": "WEB_FALLBACK",
+        "0.7": "WEB_FALLBACK",
+        "0.8": "WEB_FALLBACK",
+        "0.9": "WEB_FALLBACK"
+      }
+    },
+    {
+      "query": "Who directed the film Spirited Away?",
+      "expected_route": "WEB_FALLBACK",
+      "candidate_count": 20,
+      "confidence": 1.61688204003816e-05,
+      "top_chunk": {
+        "chunk_id": "c4b45c187ad3796be6fa2bd1491cd03e31e0bcbe74aa097f17990d60cbde2ac0",
+        "text": "Fictional CloudResolve documentation | Kubernetes worker node standards | Worker node minimum system requirements\n\nGeneral-purpose Kubernetes worker nodes require at least 4 vCPU, 16 GiB RAM, and an 80 GiB encrypted gp3 root volume. The supported operating system is the platform team's Amazon Linux 2023 EKS-optimized image for the cluster's Kubernetes minor version. Nodes use containerd and cgroups v2. Standard general-purpose pools use x86_64. An approved ARM64 pool must use a separate image and node group, and teams must confirm that application images support ARM64 before placement. Kubelet reserves 500 millicores and 1 GiB for Kubernetes components plus 500 millicores and 1 GiB for system processes. Use allocatable capacity when planning workload requests.",
+        "source": {
+          "document": "02-kubernetes-workers.md",
+          "title": "Kubernetes worker node standards",
+          "section": "Worker node minimum system requirements"
+        },
+        "distance": 0.9586879014968872,
+        "original_rank": 19,
+        "raw_logit": -11.03240966796875,
+        "normalized_score": 1.61688204003816e-05,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 572.6981251500547,
+      "routes_by_threshold": {
+        "0.3": "WEB_FALLBACK",
+        "0.4": "WEB_FALLBACK",
+        "0.5": "WEB_FALLBACK",
+        "0.55": "WEB_FALLBACK",
+        "0.6": "WEB_FALLBACK",
+        "0.7": "WEB_FALLBACK",
+        "0.8": "WEB_FALLBACK",
+        "0.9": "WEB_FALLBACK"
+      }
+    },
+    {
+      "query": "What is the difference between a violin and a viola?",
+      "expected_route": "WEB_FALLBACK",
+      "candidate_count": 20,
+      "confidence": 1.6500363214208203e-05,
+      "top_chunk": {
+        "chunk_id": "79e7d076c6ae9250a045a80cd6c555e30a5f3c2a75bbf61807f9b1ff2b7b3fe0",
+        "text": "Fictional CloudResolve documentation | Monitoring and incident response | Severity and response cadence\n\nSEV1 is a broad production outage or confirmed critical security incident. The initial responder acknowledges within five minutes, declares an incident commander, starts a coordination channel, and publishes updates every 15 minutes. SEV2 affects a limited customer segment or causes material degradation. Acknowledge within 15 minutes and publish updates every 30 minutes. The incident commander records severity, time of detection, responders, customer impact, and current mitigation. Security Operations joins confirmed or suspected security incidents and owns evidence handling.",
+        "source": {
+          "document": "06-monitoring-incidents.md",
+          "title": "Monitoring and incident response",
+          "section": "Severity and response cadence"
+        },
+        "distance": 0.9075585603713989,
+        "original_rank": 1,
+        "raw_logit": -11.01211166381836,
+        "normalized_score": 1.6500363214208203e-05,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 570.2485828660429,
+      "routes_by_threshold": {
+        "0.3": "WEB_FALLBACK",
+        "0.4": "WEB_FALLBACK",
+        "0.5": "WEB_FALLBACK",
+        "0.55": "WEB_FALLBACK",
+        "0.6": "WEB_FALLBACK",
+        "0.7": "WEB_FALLBACK",
+        "0.8": "WEB_FALLBACK",
+        "0.9": "WEB_FALLBACK"
+      }
+    },
+    {
+      "query": "What are the visa requirements to visit Japan as a Canadian citizen?",
+      "expected_route": "WEB_FALLBACK",
+      "candidate_count": 20,
+      "confidence": 1.6084971237325513e-05,
+      "top_chunk": {
+        "chunk_id": "c4b45c187ad3796be6fa2bd1491cd03e31e0bcbe74aa097f17990d60cbde2ac0",
+        "text": "Fictional CloudResolve documentation | Kubernetes worker node standards | Worker node minimum system requirements\n\nGeneral-purpose Kubernetes worker nodes require at least 4 vCPU, 16 GiB RAM, and an 80 GiB encrypted gp3 root volume. The supported operating system is the platform team's Amazon Linux 2023 EKS-optimized image for the cluster's Kubernetes minor version. Nodes use containerd and cgroups v2. Standard general-purpose pools use x86_64. An approved ARM64 pool must use a separate image and node group, and teams must confirm that application images support ARM64 before placement. Kubelet reserves 500 millicores and 1 GiB for Kubernetes components plus 500 millicores and 1 GiB for system processes. Use allocatable capacity when planning workload requests.",
+        "source": {
+          "document": "02-kubernetes-workers.md",
+          "title": "Kubernetes worker node standards",
+          "section": "Worker node minimum system requirements"
+        },
+        "distance": 0.847604513168335,
+        "original_rank": 1,
+        "raw_logit": -11.037609100341797,
+        "normalized_score": 1.6084971237325513e-05,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 508.67137499153614,
+      "routes_by_threshold": {
+        "0.3": "WEB_FALLBACK",
+        "0.4": "WEB_FALLBACK",
+        "0.5": "WEB_FALLBACK",
+        "0.55": "WEB_FALLBACK",
+        "0.6": "WEB_FALLBACK",
+        "0.7": "WEB_FALLBACK",
+        "0.8": "WEB_FALLBACK",
+        "0.9": "WEB_FALLBACK"
+      }
+    },
+    {
+      "query": "What is the history of the Seattle Space Needle?",
+      "expected_route": "WEB_FALLBACK",
+      "candidate_count": 20,
+      "confidence": 1.2978456325619136e-05,
+      "top_chunk": {
+        "chunk_id": "79e7d076c6ae9250a045a80cd6c555e30a5f3c2a75bbf61807f9b1ff2b7b3fe0",
+        "text": "Fictional CloudResolve documentation | Monitoring and incident response | Severity and response cadence\n\nSEV1 is a broad production outage or confirmed critical security incident. The initial responder acknowledges within five minutes, declares an incident commander, starts a coordination channel, and publishes updates every 15 minutes. SEV2 affects a limited customer segment or causes material degradation. Acknowledge within 15 minutes and publish updates every 30 minutes. The incident commander records severity, time of detection, responders, customer impact, and current mitigation. Security Operations joins confirmed or suspected security incidents and owns evidence handling.",
+        "source": {
+          "document": "06-monitoring-incidents.md",
+          "title": "Monitoring and incident response",
+          "section": "Severity and response cadence"
+        },
+        "distance": 0.9454109072685242,
+        "original_rank": 7,
+        "raw_logit": -11.252206802368164,
+        "normalized_score": 1.2978456325619136e-05,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 430.03770895302296,
+      "routes_by_threshold": {
+        "0.3": "WEB_FALLBACK",
+        "0.4": "WEB_FALLBACK",
+        "0.5": "WEB_FALLBACK",
+        "0.55": "WEB_FALLBACK",
+        "0.6": "WEB_FALLBACK",
+        "0.7": "WEB_FALLBACK",
+        "0.8": "WEB_FALLBACK",
+        "0.9": "WEB_FALLBACK"
+      }
+    },
+    {
+      "query": "How can I render a chart in Microsoft PowerPoint?",
+      "expected_route": "WEB_FALLBACK",
+      "candidate_count": 20,
+      "confidence": 1.3810609282649798e-05,
+      "top_chunk": {
+        "chunk_id": "4634a768267b703839a4d0d0aebd31c672b6754a2f89a357a505f08ccf854d7e",
+        "text": "Fictional CloudResolve documentation | VPC provisioning and network isolation | Provisioning and acceptance checks\n\nUse the Terraform module vpc-core at v3.4.2 to provision the VPC, subnet route tables, flow logs, and private endpoints. The network stack writes the private subnet IDs to the environment's Terraform outputs for the Kubernetes stack. Apply in staging first for a change to shared module behavior. Before accepting a production apply, compare the planned and actual subnet associations, confirm each private subnet routes outbound traffic through the NAT gateway in its own zone, and confirm the database route tables have no default internet path. Verify that VPC Flow Logs are delivered to the central logging account. Record the outputs and acceptance checks in the change ticket.",
+        "source": {
+          "document": "01-networking.md",
+          "title": "VPC provisioning and network isolation",
+          "section": "Provisioning and acceptance checks"
+        },
+        "distance": 0.8925192356109619,
+        "original_rank": 6,
+        "raw_logit": -11.190059661865234,
+        "normalized_score": 1.3810609282649798e-05,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 436.4208329934627,
+      "routes_by_threshold": {
+        "0.3": "WEB_FALLBACK",
+        "0.4": "WEB_FALLBACK",
+        "0.5": "WEB_FALLBACK",
+        "0.55": "WEB_FALLBACK",
+        "0.6": "WEB_FALLBACK",
+        "0.7": "WEB_FALLBACK",
+        "0.8": "WEB_FALLBACK",
+        "0.9": "WEB_FALLBACK"
+      }
+    },
+    {
+      "query": "What are the current Google Cloud Cloud Run request pricing tiers?",
+      "expected_route": "WEB_FALLBACK",
+      "candidate_count": 20,
+      "confidence": 0.0005880483215853616,
+      "top_chunk": {
+        "chunk_id": "8bed8150cedffe3d3cbd921cecdbe880fbfada0ee1b448328cf240e05df9d676",
+        "text": "Fictional CloudResolve documentation | Monitoring and incident response | Service health and alert routing\n\nProduction services emit request counts, HTTP 5xx rates, p95 latency, pod readiness, and dependency health metrics to the central observability account. Each service dashboard shows the current production release and links to the runbook and owning on-call rotation. Page Application On-Call when HTTP 5xx reaches 1 percent for five consecutive minutes with at least 200 requests in the window. Notify Platform On-Call for shared worker, subnet, or infrastructure faults. Memory utilization and disk pressure warnings open work tickets unless they threaten capacity or an active rollout.",
+        "source": {
+          "document": "06-monitoring-incidents.md",
+          "title": "Monitoring and incident response",
+          "section": "Service health and alert routing"
+        },
+        "distance": 0.6844702363014221,
+        "original_rank": 8,
+        "raw_logit": -7.438113212585449,
+        "normalized_score": 0.0005880483215853616,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 472.7324170526117,
+      "routes_by_threshold": {
+        "0.3": "WEB_FALLBACK",
+        "0.4": "WEB_FALLBACK",
+        "0.5": "WEB_FALLBACK",
+        "0.55": "WEB_FALLBACK",
+        "0.6": "WEB_FALLBACK",
+        "0.7": "WEB_FALLBACK",
+        "0.8": "WEB_FALLBACK",
+        "0.9": "WEB_FALLBACK"
+      }
+    },
+    {
+      "query": "How do Azure subscription management groups inherit Azure Policy?",
+      "expected_route": "WEB_FALLBACK",
+      "candidate_count": 20,
+      "confidence": 1.9355340038801577e-05,
+      "top_chunk": {
+        "chunk_id": "c06e6cf566b2d7f72d40e12b492711cbf33c793f80315ce6010d539ccbb802fb",
+        "text": "Fictional CloudResolve documentation | IAM and infrastructure security policies | Exception review and audit records\n\nA security exception has an owner, scoped resources, compensating controls, and an expiry date. Network or IAM exceptions affecting production require approval from both the owning team and Security Operations. Alert on overly broad role permissions, public storage, and long-lived keys. Review unresolved exceptions weekly and remove expired permissions when the documented dependency is gone. Store approval and validation evidence in the change ticket. CloudTrail is retained for 365 days in the central logging account, where access is granted to designated investigators and the retention policy is controlled by Security Operations.",
+        "source": {
+          "document": "05-iam-security.md",
+          "title": "IAM and infrastructure security policies",
+          "section": "Exception review and audit records"
+        },
+        "distance": 0.7043511867523193,
+        "original_rank": 3,
+        "raw_logit": -10.852522850036621,
+        "normalized_score": 1.9355340038801577e-05,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 629.6142081264406,
+      "routes_by_threshold": {
+        "0.3": "WEB_FALLBACK",
+        "0.4": "WEB_FALLBACK",
+        "0.5": "WEB_FALLBACK",
+        "0.55": "WEB_FALLBACK",
+        "0.6": "WEB_FALLBACK",
+        "0.7": "WEB_FALLBACK",
+        "0.8": "WEB_FALLBACK",
+        "0.9": "WEB_FALLBACK"
+      }
+    },
+    {
+      "query": "How do I configure storage classes for a local k3d cluster?",
+      "expected_route": "WEB_FALLBACK",
+      "candidate_count": 20,
+      "confidence": 6.591949935479017e-05,
+      "top_chunk": {
+        "chunk_id": "cb2eead8633b81a3e4656300b8146a0bf79499e6d284edd1a06acb6de796f7e6",
+        "text": "Fictional CloudResolve documentation | Kubernetes worker node standards | Worker networking and bootstrap\n\nNodes launch with private addresses in the application subnets. Bootstrap requires DNS resolution for the cluster API, HTTPS access to the private control plane endpoint, and access to ECR, S3, and STS for image retrieval and credentials. Apply the provisioning template's worker security group before joining the cluster. Use the node instance profile for bootstrap and basic telemetry. Workloads access AWS through their own EKS Pod Identity association and IAM role. Verify time synchronization and that the pod networking add-on is ready. Reserve capacity for pod IP addresses and review subnet utilization before increasing the maximum size of a node group.",
+        "source": {
+          "document": "02-kubernetes-workers.md",
+          "title": "Kubernetes worker node standards",
+          "section": "Worker networking and bootstrap"
+        },
+        "distance": 0.6395161151885986,
+        "original_rank": 3,
+        "raw_logit": -9.627010345458984,
+        "normalized_score": 6.591949935479017e-05,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 963.7102498672903,
+      "routes_by_threshold": {
+        "0.3": "WEB_FALLBACK",
+        "0.4": "WEB_FALLBACK",
+        "0.5": "WEB_FALLBACK",
+        "0.55": "WEB_FALLBACK",
+        "0.6": "WEB_FALLBACK",
+        "0.7": "WEB_FALLBACK",
+        "0.8": "WEB_FALLBACK",
+        "0.9": "WEB_FALLBACK"
+      }
+    },
+    {
+      "query": "What are the official Kubernetes Gateway API conformance profiles?",
+      "expected_route": "WEB_FALLBACK",
+      "candidate_count": 20,
+      "confidence": 0.1721564199020911,
+      "top_chunk": {
+        "chunk_id": "cb2eead8633b81a3e4656300b8146a0bf79499e6d284edd1a06acb6de796f7e6",
+        "text": "Fictional CloudResolve documentation | Kubernetes worker node standards | Worker networking and bootstrap\n\nNodes launch with private addresses in the application subnets. Bootstrap requires DNS resolution for the cluster API, HTTPS access to the private control plane endpoint, and access to ECR, S3, and STS for image retrieval and credentials. Apply the provisioning template's worker security group before joining the cluster. Use the node instance profile for bootstrap and basic telemetry. Workloads access AWS through their own EKS Pod Identity association and IAM role. Verify time synchronization and that the pod networking add-on is ready. Reserve capacity for pod IP addresses and review subnet utilization before increasing the maximum size of a node group.",
+        "source": {
+          "document": "02-kubernetes-workers.md",
+          "title": "Kubernetes worker node standards",
+          "section": "Worker networking and bootstrap"
+        },
+        "distance": 0.6351182460784912,
+        "original_rank": 2,
+        "raw_logit": -1.570420742034912,
+        "normalized_score": 0.1721564199020911,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 492.6067078486085,
+      "routes_by_threshold": {
+        "0.3": "WEB_FALLBACK",
+        "0.4": "WEB_FALLBACK",
+        "0.5": "WEB_FALLBACK",
+        "0.55": "WEB_FALLBACK",
+        "0.6": "WEB_FALLBACK",
+        "0.7": "WEB_FALLBACK",
+        "0.8": "WEB_FALLBACK",
+        "0.9": "WEB_FALLBACK"
+      }
+    },
+    {
+      "query": "How do I create a GitLab runner on Windows Server 2025?",
+      "expected_route": "WEB_FALLBACK",
+      "candidate_count": 20,
+      "confidence": 7.274416512001465e-05,
+      "top_chunk": {
+        "chunk_id": "c4b45c187ad3796be6fa2bd1491cd03e31e0bcbe74aa097f17990d60cbde2ac0",
+        "text": "Fictional CloudResolve documentation | Kubernetes worker node standards | Worker node minimum system requirements\n\nGeneral-purpose Kubernetes worker nodes require at least 4 vCPU, 16 GiB RAM, and an 80 GiB encrypted gp3 root volume. The supported operating system is the platform team's Amazon Linux 2023 EKS-optimized image for the cluster's Kubernetes minor version. Nodes use containerd and cgroups v2. Standard general-purpose pools use x86_64. An approved ARM64 pool must use a separate image and node group, and teams must confirm that application images support ARM64 before placement. Kubelet reserves 500 millicores and 1 GiB for Kubernetes components plus 500 millicores and 1 GiB for system processes. Use allocatable capacity when planning workload requests.",
+        "source": {
+          "document": "02-kubernetes-workers.md",
+          "title": "Kubernetes worker node standards",
+          "section": "Worker node minimum system requirements"
+        },
+        "distance": 0.7139458656311035,
+        "original_rank": 2,
+        "raw_logit": -9.528489112854004,
+        "normalized_score": 7.274416512001465e-05,
+        "new_rank": 1
+      },
+      "retrieval_reranking_ms": 486.66374990716577,
+      "routes_by_threshold": {
+        "0.3": "WEB_FALLBACK",
+        "0.4": "WEB_FALLBACK",
+        "0.5": "WEB_FALLBACK",
+        "0.55": "WEB_FALLBACK",
+        "0.6": "WEB_FALLBACK",
+        "0.7": "WEB_FALLBACK",
+        "0.8": "WEB_FALLBACK",
+        "0.9": "WEB_FALLBACK"
+      }
+    }
+  ]
+}

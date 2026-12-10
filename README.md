@@ -1,6 +1,6 @@
 # CloudResolve
 
-CloudResolve is a CPU-based infrastructure knowledge assistant with a fictional Alder Systems knowledge base. It uses OpenAI for query rewriting, embeddings, and answer generation, ChromaDB for persistent retrieval, and a local cross-encoder for reranking. When internal relevance falls below the configured threshold, the assistant searches DuckDuckGo and grounds its answer in eligible snippets.
+CloudResolve is a CPU-based infrastructure knowledge assistant with a fictional Alder Systems knowledge base. It uses OpenAI for query rewriting, embeddings, and answer generation, ChromaDB for persistent retrieval, and a local cross-encoder for reranking. When internal relevance falls below the configured threshold, the user can authorize a DuckDuckGo search for that question.
 
 ## Architecture
 
@@ -13,7 +13,9 @@ flowchart TD
     Retrieve --> Rerank["CPU MiniLM cross-encoder scores all candidates"]
     Rerank --> Gate{"Best sigmoid score meets threshold?"}
     Gate -->|Yes| Internal["INTERNAL_RAG · Top five internal chunks"]
-    Gate -->|No or no candidates| Web["WEB_FALLBACK · Up to three DuckDuckGo snippets"]
+    Gate -->|No or no candidates| Consent{"Public search authorized for this question?"}
+    Consent -->|Yes| Web["WEB_FALLBACK · Up to three DuckDuckGo snippets"]
+    Consent -->|No| UI
     Web --> Screen["Quarantine instruction-like snippets"]
     Screen --> Generate["GPT-4o-mini grounded synthesis"]
     Internal --> Generate
@@ -24,6 +26,7 @@ flowchart TD
 - ChromaDB returns cosine distances, where lower values indicate a closer vector match. Stage 1 shows every candidate Chroma returns, up to 20.
 - The cross-encoder scores every candidate on CPU. The application applies sigmoid once to each raw logit, keeps the top five, and uses the highest normalized score as its route confidence. The score expresses ranking relevance and should be interpreted separately from answer correctness.
 - A best score equal to or greater than the threshold selects `INTERNAL_RAG`. A lower score or an empty candidate list selects `WEB_FALLBACK`. A provider failure stops the pipeline at the failed stage.
+- Select **Search** for an internal-only request. Select **Allow web fallback** for a standalone public question. If fallback is selected and authorized, DuckDuckGo receives only the typed question. Conversational rewrites and retrieved context stay out of that request.
 - The UI shows both queries, route, confidence, candidate ranks and distances, web snippets when applicable, stage timings, and cited answers. Internal references open excerpt popovers in the answer. External references open the URLs returned by search.
 
 ## Prerequisites
@@ -52,7 +55,7 @@ The seven Markdown documents under `knowledge_base/` have 35 retrievable section
 | Variable | Default | Use |
 | --- | --- | --- |
 | `OPENAI_API_KEY` | Required | OpenAI authentication at runtime. Process environment takes precedence over `.env`. |
-| `CONFIDENCE_THRESHOLD` | `0.55` | Inclusive internal routing cutoff in the range 0 to 1. |
+| `CONFIDENCE_THRESHOLD` | `0.50` | Inclusive internal routing cutoff in the range 0 to 1. If a local `.env` specifies a previous cutoff, export `CONFIDENCE_THRESHOLD=0.50` to use the Phase 3 selection. |
 | `CHROMA_PATH` | Repository `chroma_data/` | Persistent local Chroma directory. Compose uses `/data/chroma`. |
 | `HF_HOME` | Hugging Face's local cache directory | Optional model cache override. Export it before launching the process. Compose uses `/models`. |
 
@@ -66,7 +69,7 @@ docker compose logs -f cloudresolve
 docker compose down
 ```
 
-The app is available at [http://localhost:8521](http://localhost:8521). Compose binds host port 8521 on localhost to container port 8501. Named volumes persist Chroma data and model downloads across container replacement. The container runs as an unprivileged user and receives the API key only at runtime.
+The app is available at [http://localhost:8521](http://localhost:8521). Compose binds host port 8521 on localhost to container port 8501. Named volumes persist Chroma data and model downloads across container replacement. The container runs as an unprivileged user and receives the API key only at runtime. The health probe checks Streamlit's own HTTP endpoint.
 
 ## Automated QA
 
@@ -75,9 +78,9 @@ uv sync --locked
 uv run --locked pytest -q
 ```
 
-The suite covers the Kubernetes worker conversation, logit normalization, routing at 0.42, 0.55, and 0.81, both routes, malicious snippet quarantine, empty input, provider failures, citation integrity, and stable indexing. It uses deterministic doubles for OpenAI, DDGS, and cross-encoder inference, and runs real ChromaDB against a temporary directory for index tests. It requires no provider credentials. The pronoun resolution case verifies the contextual request and handling of the response from the double. Live behavior is evaluated separately.
+Phase 3 passed all 42 tests with `uv run --locked pytest -v`. The suite covers the Kubernetes worker conversation, logit normalization, routing at 0.42, the original 0.55 boundary, and 0.81, both routes, malicious snippet quarantine, empty input, provider failures, citation integrity, and stable indexing. It uses deterministic doubles for OpenAI, DDGS, and cross-encoder inference, and runs real ChromaDB against a temporary directory for index tests. The live retest resolved the Kubernetes follow-up. DuckDuckGo yielded no usable snippets for the sampled public questions. [pytest evidence](evidence/01_local_pytest.txt) · [Live retest](evidence/06_live_followup.txt)
 
-For later live verification, try “What are the minimum system requirements for Kubernetes worker nodes?” and in Conversation mode follow with “Which subnets do they use?” For web fallback try “What causes the aurora borealis?” Inspect the transformed query, routes, distances, scores, evidence, and links observed during the run. The benchmark below measures the router on a broader set of queries.
+For a demonstration, try “What CPU, memory, and disk do Alder's Kubernetes worker nodes require?” and in Conversation mode follow with “Which production subnets should they use?” To show the effect of the selected cutoff, try “When do we abort a production canary and revert the image digest?” For public fallback, use **Allow web fallback** with “What causes the aurora borealis?”
 
 ## Threshold calibration
 
@@ -91,12 +94,14 @@ The script embeds and retrieves 20 candidates per query where available, reranks
 - **False-positive fallback rate** is the fraction of in-domain queries incorrectly routed to the web.
 - **False-negative fallback rate** is the fraction of out-of-domain queries incorrectly retained internally.
 
-The script writes a timestamped JSON report in `evidence/` with labels, measured scores, candidate counts, top chunks, observed latencies, threshold decisions, and aggregate rates. An interrupted or failed provider run produces no complete report. The initial 0.55 configuration is a starting point pending measurement. Select a threshold on the calibration set and evaluate it on a separate labeled set before drawing conclusions about deployment behavior.
+The script writes a timestamped JSON report in `evidence/` with labels, measured scores, candidate counts, top chunks, observed latencies, threshold decisions, confusion matrices, and the pinned cross-encoder revision. It recommends the cutoff that minimizes the sum of both fallback error rates, breaking ties by proximity to 0.55. An interrupted or failed provider run produces no complete report.
+
+At **0.50**, all 12 internal and all 12 out-of-domain queries matched their labels. Both fallback error rates were 0%. At **0.55**, the false-positive fallback rate was 8.3% (1 of 12) and the false-negative fallback rate was 0%. Cutoffs 0.30 and 0.40 matched 0.50 on this benchmark. The deployment rollback question scored 0.523865 and accounted for the difference from 0.55. The 24 queries were also used to choose the cutoff. A separate labeled evaluation set is needed to estimate performance on new questions. [Measured results](evidence/03_calibration_phase3_measured.json)
 
 ## Security limitations
 
 - This academic demo contains fictional infrastructure documentation. It has no user authentication, per-document authorization, or tenant isolation. Deploy it only in a trusted local environment.
-- OpenAI receives query and conversation text for rewriting and receives the selected evidence for synthesis. Queries with low internal confidence go to DuckDuckGo. Keep sensitive infrastructure information and credentials out of queries.
+- OpenAI receives query and conversation text for rewriting and receives the selected evidence for synthesis. DuckDuckGo receives the typed text of authorized low-confidence requests. Keep sensitive infrastructure information and credentials out of queries, and use public standalone text when authorizing fallback.
 - Source instructions are treated as untrusted data. The app quarantines recognizable injection phrases, and answer validation checks that cited labels refer to supplied sources. Pattern filtering can miss novel attacks. A valid citation identifies the source sent to the model, and claims still need independent checking.
 - Web answers rely on search snippets and HTTP(S) URL validation. The app does not fetch linked pages or verify their contents. Provider outages, blocked searches, and stale snippets can limit coverage.
 - Review generated operational advice before acting. CloudResolve has no tool to apply infrastructure changes or run commands.
@@ -110,4 +115,4 @@ git show --stat cloudresolve-initial-ai-baseline
 git rev-parse cloudresolve-initial-ai-baseline^{commit}
 ```
 
-Conduct the later technical audit and refactoring from this baseline. Keep audit evidence and subsequent changes in later commits. Live provider verification, benchmark measurement, Docker build verification, and formal audit findings are deferred.
+The Phase 3 audit addressed implicit external-query sharing, identifier boundary checks, encoded snippet filtering, stale index records after the final document was removed, and the missing Docker health probe. The audit documents the original code, corrections, verification, rubric coverage, and remaining limitations. The full Docker build and interactive browser demonstration are deferred to Phase 4. [Audit findings](audit/phase3_review.md) · [Implementation diff](audit/phase3_changes.diff)

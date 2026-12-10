@@ -2,6 +2,7 @@
 
 import re
 import unicodedata
+from html import unescape
 
 from ddgs import DDGS
 from ddgs.exceptions import DDGSException
@@ -19,7 +20,7 @@ INSTRUCTION_PATTERN = re.compile(
 
 
 def contains_instructions(result: WebResult) -> bool:
-    text = unicodedata.normalize("NFKC", f"{result.title}\n{result.snippet}")
+    text = unicodedata.normalize("NFKC", unescape(f"{result.title}\n{result.snippet}"))
     text = "".join(character for character in text if unicodedata.category(character) != "Cf")
     return INSTRUCTION_PATTERN.search(text) is not None
 

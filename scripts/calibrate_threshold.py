@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter
 
-from src.config import EMBEDDING_MODEL, RERANK_MODEL, ROOT, load_settings
+from src.config import EMBEDDING_MODEL, RERANK_MODEL, RERANK_REVISION, ROOT, load_settings
 from src.reranker import Reranker, select_route
 from src.retriever import ChromaRetriever
 from src.schemas import Route
@@ -39,6 +39,7 @@ BENCHMARK = (
     (Route.WEB_FALLBACK, "How do I create a GitLab runner on Windows Server 2025?"),
 )
 DEFAULT_THRESHOLDS = (0.30, 0.40, 0.50, 0.55, 0.60, 0.70, 0.80, 0.90)
+BASELINE_THRESHOLD = 0.55
 
 
 def threshold_report(observations: list[dict], threshold: float) -> dict:
@@ -58,6 +59,16 @@ def threshold_report(observations: list[dict], threshold: float) -> dict:
         "false_negative_fallbacks": false_negatives,
         "false_positive_fallback_rate": false_positives / len(in_domain),
         "false_negative_fallback_rate": false_negatives / len(out_of_domain),
+        "confusion_matrix": {
+            "expected_internal": {
+                "actual_internal": len(in_domain) - false_positives,
+                "actual_web": false_positives,
+            },
+            "expected_web": {
+                "actual_internal": false_negatives,
+                "actual_web": len(out_of_domain) - false_negatives,
+            },
+        },
     }
 
 
@@ -70,14 +81,20 @@ def main() -> None:
         parser.error("thresholds must be between 0 and 1")
 
     observations = []
+    stage = "configuration"
     try:
         settings = load_settings()
         retriever = ChromaRetriever(settings.openai_client(), settings.chroma_path)
+        stage = "index preparation"
         index_count = retriever.ensure_index()
+        if not index_count:
+            raise ValueError("Expected a populated benchmark index.")
         reranker = Reranker()
-        for expected_route, query in BENCHMARK:
+        for position, (expected_route, query) in enumerate(BENCHMARK, start=1):
             started = perf_counter()
+            stage = f"retrieval for query {position}"
             candidates = retriever.retrieve(query)
+            stage = f"reranking for query {position}"
             ranked = reranker.rerank(query, candidates)
             observations.append(
                 {
@@ -90,25 +107,39 @@ def main() -> None:
                 }
             )
     except Exception as error:
+        status = getattr(error, "status_code", None)
+        details = f"{type(error).__name__}, HTTP {status}" if isinstance(status, int) else type(error).__name__
         raise SystemExit(
-            f"Calibration stopped ({type(error).__name__}). "
+            f"Calibration stopped during {stage} ({details}) after {len(observations)} completed queries. "
             "Check provider access, the model cache, and Chroma storage. No report was written."
         ) from None
 
-    thresholds = sorted(set(args.thresholds))
+    thresholds = sorted(set(args.thresholds) | {BASELINE_THRESHOLD})
     for row in observations:
         row["routes_by_threshold"] = {
             str(threshold): select_route(row["confidence"], threshold) for threshold in thresholds
         }
 
     now = datetime.now(timezone.utc)
+    reports = [threshold_report(observations, threshold) for threshold in thresholds]
+    selected = min(
+        reports,
+        key=lambda row: (
+            row["false_positive_fallback_rate"] + row["false_negative_fallback_rate"],
+            abs(row["threshold"] - BASELINE_THRESHOLD),
+            row["threshold"],
+        ),
+    )
     report = {
         "measured_at_utc": now.isoformat(),
         "embedding_model": EMBEDDING_MODEL,
         "reranker_model": RERANK_MODEL,
+        "reranker_revision": RERANK_REVISION,
         "index_chunk_count": index_count,
         "confidence_definition": "Sigmoid of the highest cross-encoder logit, or null for no candidates.",
-        "threshold_reports": [threshold_report(observations, threshold) for threshold in thresholds],
+        "threshold_reports": reports,
+        "recommended_threshold": selected["threshold"],
+        "selection_rule": "Minimize the sum of both error rates. Break ties by proximity to 0.55, then lower cutoff.",
         "observations": observations,
     }
     args.output_dir.mkdir(parents=True, exist_ok=True)

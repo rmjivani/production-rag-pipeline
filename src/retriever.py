@@ -19,6 +19,8 @@ SECTION_HEADING = re.compile(r"^## (.+)$", re.MULTILINE)
 
 
 def load_chunks(directory: Path) -> dict[str, tuple[str, SourceMetadata]]:
+    if not directory.is_dir():
+        raise ValueError("The knowledge base directory does not exist.")
     chunks = {}
     for path in sorted(directory.glob("*.md")):
         markdown = path.read_text(encoding="utf-8")
@@ -39,8 +41,6 @@ def load_chunks(directory: Path) -> dict[str, tuple[str, SourceMetadata]]:
             source = SourceMetadata(document=path.name, title=title, section=section)
             text = f"Fictional CloudResolve documentation | {title} | {section}\n\n{body.strip()}"
             chunks[chunk_id] = (text, source)
-    if not chunks:
-        raise ValueError("The fictional knowledge base has no sections to index.")
     return chunks
 
 

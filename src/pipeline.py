@@ -64,7 +64,9 @@ class RAGPipeline:
             settings.confidence_threshold,
         )
 
-    def run(self, query: str, history: Sequence[ConversationTurn] = ()) -> RAGResponse:
+    def run(
+        self, query: str, history: Sequence[ConversationTurn] = (), *, allow_web: bool = False
+    ) -> RAGResponse:
         started = perf_counter()
         response = RAGResponse(original_query=query, threshold=self.threshold)
         question = query.strip()
@@ -94,14 +96,21 @@ class RAGPipeline:
                 response.route = select_route(response.confidence, response.threshold)
 
             if response.route == Route.WEB_FALLBACK:
+                if not allow_web:
+                    response.status = PipelineStatus.WEB_CONSENT_REQUIRED
+                    response.message = (
+                        "Internal relevance is too low. Submit a standalone public question "
+                        "with Allow web fallback to search DuckDuckGo."
+                    )
+                    return response
                 stage = Stage.WEB_SEARCH
                 with record_stage(response, stage):
-                    response.web_results = self.web.search(rewritten)
+                    response.web_results = self.web.search(question)
 
             stage = Stage.GENERATE
             with record_stage(response, stage):
                 response.paragraphs, response.citations = self.generator.generate(
-                    rewritten,
+                    rewritten if response.route == Route.INTERNAL_RAG else question,
                     ranked_chunks=response.ranked_chunks if response.route == Route.INTERNAL_RAG else (),
                     web_results=response.web_results,
                 )

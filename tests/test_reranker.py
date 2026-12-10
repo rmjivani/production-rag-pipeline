@@ -5,7 +5,7 @@ from unittest.mock import Mock
 import pytest
 from torch.nn import Identity
 
-from src.config import RERANK_MODEL
+from src.config import RERANK_MODEL, RERANK_REVISION
 from src.reranker import Reranker, select_route, sigmoid
 from src.schemas import RetrievedChunk, Route, SourceMetadata
 
@@ -48,7 +48,9 @@ def test_reranker_scores_all_twenty_and_retains_top_five(monkeypatch):
 
     results = Reranker().rerank("Worker requirements", candidates)
 
-    loader.assert_called_once_with(RERANK_MODEL, device="cpu", max_length=512)
+    loader.assert_called_once_with(
+        RERANK_MODEL, revision=RERANK_REVISION, device="cpu", max_length=512
+    )
     assert model.predict.call_args.args == (
         [("Worker requirements", candidate.text) for candidate in candidates],
     )

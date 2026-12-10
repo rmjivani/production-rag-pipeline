@@ -6,6 +6,12 @@ The generated baseline includes the runtime and Streamlit application in `src/`,
 
 Baseline verification used Python 3.11 imports and 34 offline pytest cases. The tests use deterministic external provider doubles and real temporary Chroma storage. Live API verification, model-based threshold calibration, Docker builds, and the formal audit were deferred.
 
+## Phase 3 evidence
+
+The verified baseline commit is `4e3fd5fb00c8c131f3fb4aee4ed7b2b882127e33`. The [raw baseline output archive](audit/initial_ai_output.tar.gz) is the original tracked snapshot from `git archive`, including the exact prompt, generated source, documentation, tests, and lockfile. Its SHA-256 is `00b7a404db110a8a56fe6b0d5411be38a1053ccbe4908b98a3520789473cbcd3`.
+
+The Phase 3 review traced the original source, reproduced genuine issues, and preserved the corrected tracked files in the actual Git diff. The reviewed suite passed 42 tests. Two real 24-query calibration runs found that 0.50 had no fallback classification errors and 0.55 incorrectly routed one in-domain query to fallback. The configured default is now 0.50. The live retest resolved the Kubernetes pronoun reference. External citations remain verified through offline tests because the sampled live searches returned no usable snippets. [Technical review](audit/phase3_review.md) · [Git diff](audit/phase3_changes.diff) · [pytest output](evidence/01_local_pytest.txt) · [Live calibration](evidence/03_calibration_phase3_measured.json)
+
 ## Exact initial prompt
 
 ~~~text

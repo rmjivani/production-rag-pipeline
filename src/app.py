@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 import streamlit as st
 
 from src.config import MAX_QUERY_LENGTH, load_settings
-from src.schemas import Citation, ConversationTurn, PipelineStatus, RAGResponse, Route
+from src.schemas import Citation, ConversationTurn, PipelineStatus, RAGResponse, Stage
 
 if TYPE_CHECKING:
     from src.pipeline import RAGPipeline
@@ -40,14 +40,14 @@ def get_pipeline() -> RAGPipeline:
     return RAGPipeline.from_settings(load_settings())
 
 
-def submit(question: str, history: list[ConversationTurn]) -> RAGResponse | None:
+def submit(question: str, history: list[ConversationTurn], *, allow_web: bool) -> RAGResponse | None:
     with st.spinner("Retrieving evidence and preparing a cited answer…"):
         try:
             pipeline = get_pipeline()
         except ValueError as error:
             st.error(str(error))
             return None
-        return pipeline.run(question, history)
+        return pipeline.run(question, history, allow_web=allow_web)
 
 
 def citation_html(citation: Citation) -> str:
@@ -91,7 +91,7 @@ def show_response(response: RAGResponse) -> None:
 
     if response.status in (PipelineStatus.FAILED, PipelineStatus.INVALID_QUERY):
         st.error(response.message)
-    elif response.status == PipelineStatus.INSUFFICIENT_EVIDENCE:
+    elif response.status in (PipelineStatus.INSUFFICIENT_EVIDENCE, PipelineStatus.WEB_CONSENT_REQUIRED):
         st.warning(response.message)
     else:
         show_answer(response)
@@ -141,7 +141,7 @@ def show_response(response: RAGResponse) -> None:
             )
             st.caption("Positive movement means the candidate moved up.")
 
-    if response.route == Route.WEB_FALLBACK:
+    if Stage.WEB_SEARCH in response.telemetry.stage_ms:
         with st.expander(f"Web fallback snippets · {len(response.web_results)}"):
             if not response.web_results:
                 st.caption("No usable search results were returned.")
@@ -165,20 +165,29 @@ def show_response(response: RAGResponse) -> None:
             st.caption("No provider stages ran.")
 
 
+def question_form(key: str, label: str) -> tuple[str, bool, bool]:
+    with st.form(key, clear_on_submit=True):
+        question = st.text_input(label, max_chars=MAX_QUERY_LENGTH)
+        internal = st.form_submit_button("Search", type="primary")
+        public = st.form_submit_button(
+            "Allow web fallback",
+            help="If internal confidence is low, send this exact question to DuckDuckGo. Use public text only.",
+        )
+    return question, internal or public, public
+
+
 def main() -> None:
     st.set_page_config(page_title="CloudResolve", page_icon="☁️", layout="wide")
     st.html(CITATION_CSS)
     st.title("CloudResolve")
     st.caption("Infrastructure knowledge assistant · Fictional enterprise demonstration")
     mode = st.sidebar.radio("Mode", ["Standard search", "Conversation"])
-    st.sidebar.caption("Low-confidence queries are sent to DuckDuckGo.")
+    st.sidebar.caption("Allow web fallback sends only the typed question to DuckDuckGo when internal confidence is low.")
 
     if mode == "Standard search":
-        with st.form("standard_search"):
-            question = st.text_input("Infrastructure question", max_chars=MAX_QUERY_LENGTH)
-            submitted = st.form_submit_button("Search", type="primary")
+        question, submitted, allow_web = question_form("standard_search", "Infrastructure question")
         if submitted:
-            st.session_state.standard_response = submit(question, [])
+            st.session_state.standard_response = submit(question, [], allow_web=allow_web)
         if response := st.session_state.get("standard_response"):
             show_response(response)
         return
@@ -193,7 +202,8 @@ def main() -> None:
             st.text(response.original_query)
         with st.chat_message("assistant"):
             show_response(response)
-    if question := st.chat_input("Ask an infrastructure question", max_chars=MAX_QUERY_LENGTH):
+    question, submitted, allow_web = question_form("conversation_search", "Ask an infrastructure question")
+    if submitted:
         history = [
             ConversationTurn(
                 original_query=response.original_query, rewritten_query=response.rewritten_query
@@ -204,7 +214,7 @@ def main() -> None:
         with st.chat_message("user"):
             st.text(question)
         with st.chat_message("assistant"):
-            if response := submit(question, history):
+            if response := submit(question, history, allow_web=allow_web):
                 conversation.append(response)
                 show_response(response)
 

@@ -7,7 +7,7 @@ from threading import Lock
 from sentence_transformers import CrossEncoder
 from torch.nn import Identity
 
-from src.config import RERANK_LIMIT, RERANK_MODEL
+from src.config import RERANK_LIMIT, RERANK_MODEL, RERANK_REVISION
 from src.schemas import RankedChunk, RetrievedChunk, Route
 
 
@@ -36,7 +36,9 @@ class Reranker:
         pairs = [(query, candidate.text) for candidate in candidates]
         with self._lock:
             if self._model is None:
-                self._model = CrossEncoder(RERANK_MODEL, device="cpu", max_length=512)
+                self._model = CrossEncoder(
+                    RERANK_MODEL, revision=RERANK_REVISION, device="cpu", max_length=512
+                )
             logits = self._model.predict(
                 pairs,
                 batch_size=16,

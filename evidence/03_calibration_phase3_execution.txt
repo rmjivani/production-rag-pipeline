@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights:   2%|▏         | 2/105 [00:00<00:05, 19.06it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 513.48it/s]
+Wrote measured calibration results to /Users/rizwan/Documents/AD331/production-rag-pipeline/evidence/threshold-calibration-20261210T223359043930Z.json
+Threshold 0.30 | false-positive fallback 0.0% | false-negative fallback 0.0%
+Threshold 0.40 | false-positive fallback 0.0% | false-negative fallback 0.0%
+Threshold 0.50 | false-positive fallback 0.0% | false-negative fallback 0.0%
+Threshold 0.55 | false-positive fallback 8.3% | false-negative fallback 0.0%
+Threshold 0.60 | false-positive fallback 8.3% | false-negative fallback 0.0%
+Threshold 0.70 | false-positive fallback 8.3% | false-negative fallback 0.0%
+Threshold 0.80 | false-positive fallback 8.3% | false-negative fallback 0.0%
+Threshold 0.90 | false-positive fallback 8.3% | false-negative fallback 0.0%

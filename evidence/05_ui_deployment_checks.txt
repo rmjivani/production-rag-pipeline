@@ -1,0 +1,7 @@
+2026-12-10 14:36:50.408 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+AssertionError
+Docker Compose configuration validation passed with empty environment file.
+2026-12-10 14:39:51.739 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Streamlit AppTest mode, per-question web action, and conversation reset passed.

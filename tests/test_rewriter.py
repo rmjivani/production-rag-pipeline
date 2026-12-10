@@ -34,7 +34,8 @@ def test_contextual_pronoun_resolution_uses_kubernetes_worker_history():
     assert rewritten == "What are the minimum system requirements for Kubernetes worker nodes?"
     request = client.chat.completions.parse.call_args.kwargs
     assert request["model"] == CHAT_MODEL
-    assert "Resolve pronouns" in request["messages"][0]["content"]
+    assert request["timeout"] == 10.0
+    assert "replace the reference explicitly" in request["messages"][0]["content"]
     payload = json.loads(request["messages"][1]["content"])
     assert payload["latest_question"] == "What are their minimum system requirements?"
     assert payload["history"] == [history[0].model_dump()]
@@ -55,3 +56,35 @@ def test_rewriter_rejects_changed_identifier_and_empty_output():
         QueryRewriter(mocked_client("Check vpc-0def.")).rewrite("Check vpc-0abc.")
     with pytest.raises(ValueError, match="invalid query"):
         QueryRewriter(mocked_client(" ")).rewrite("How do I roll back?")
+
+
+def test_rewrite_preserves_qualified_resource_names_and_prerelease_versions():
+    question = "Check worker-api.prod/health and v1.9.0-rc.1."
+    rewritten = "How do I check worker-api.prod/health and v1.9.0-rc.1?"
+    assert QueryRewriter(mocked_client(rewritten)).rewrite(question) == rewritten
+
+
+@pytest.mark.parametrize(
+    ("question", "rewritten"),
+    [
+        ("Can I use Terraform 1.9?", "Can I use Terraform 1.9.2?"),
+        ("Check 10.40.0.0/16", "Check 10.40.0.0/160"),
+        ("Install azure-vnet", "Install aws-vnet"),
+        ("Use --force", "Use --force-with-lease"),
+    ],
+)
+def test_rewriter_rejects_expanded_or_replaced_identifiers(question, rewritten):
+    with pytest.raises(ValueError, match="technical identifier"):
+        QueryRewriter(mocked_client(rewritten)).rewrite(question)
+
+
+def test_rewriter_sends_only_six_most_recent_turns():
+    client = mocked_client("Check the worker requirements.")
+    history = [
+        ConversationTurn(original_query=f"Turn {n}", rewritten_query=f"Question {n}")
+        for n in range(10)
+    ]
+    QueryRewriter(client).rewrite("Check the worker requirements.", history)
+    request = client.chat.completions.parse.call_args.kwargs
+    payload = json.loads(request["messages"][1]["content"])
+    assert payload["history"] == [turn.model_dump() for turn in history[-6:]]
