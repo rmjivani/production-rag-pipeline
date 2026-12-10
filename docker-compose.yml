@@ -1,0 +1,15 @@
+services:
+  cloudresolve:
+    build: .
+    ports:
+      - "127.0.0.1:8521:8501"
+    environment:
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      CONFIDENCE_THRESHOLD: "${CONFIDENCE_THRESHOLD:-0.55}"
+    volumes:
+      - chroma_data:/data/chroma
+      - model_cache:/models
+
+volumes:
+  chroma_data:
+  model_cache:

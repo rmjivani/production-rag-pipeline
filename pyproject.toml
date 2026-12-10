@@ -1,17 +1,37 @@
 [project]
 name = "production-rag-pipeline"
 version = "0.1.0"
-description = "Add your description here"
+description = "CloudResolve enterprise infrastructure knowledge assistant"
 readme = "README.md"
 authors = [
     { name = "rmjivani", email = "rizwan.jivani@seattlecolleges.edu" }
 ]
-requires-python = ">=3.11"
-dependencies = []
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "chromadb>=1.1.13,<2",
+    "ddgs>=9.9,<10",
+    "openai>=2,<3",
+    "pydantic>=2.10,<3",
+    "python-dotenv>=1.1,<2",
+    "sentence-transformers>=5.1,<6",
+    "streamlit>=1.50,<2",
+    "torch>=2.6,<3",
+]
 
-[project.scripts]
-production-rag-pipeline = "production_rag_pipeline:main"
+[dependency-groups]
+dev = ["pytest>=8,<10"]
 
-[build-system]
-requires = ["uv_build>=0.13.10,<0.14.0"]
-build-backend = "uv_build"
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

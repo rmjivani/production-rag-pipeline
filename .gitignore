@@ -11,3 +11,12 @@ __pycache__/
 chroma_data/
 .cache/
 *.log
+.huggingface/
+.hf-cache/
+.hf_cache/
+model_cache/
+models/
+.uv-cache/
+.aws/
+*.sqlite3
+*.sqlite3-*
