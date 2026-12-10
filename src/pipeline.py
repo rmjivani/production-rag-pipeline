@@ -19,7 +19,7 @@ FAILURE_MESSAGES = {
     Stage.REWRITE: "The query could not be rewritten. Check OpenAI access or try a complete standalone question.",
     Stage.RETRIEVE: "The knowledge index could not be searched. Check OpenAI embeddings and Chroma storage.",
     Stage.RERANK: "The reranker could not score the candidates. Check Hugging Face access or the model cache.",
-    Stage.WEB_SEARCH: "DuckDuckGo search is unavailable. Try again in a moment.",
+    Stage.WEB_SEARCH: "The configured web search failed. Check its availability and credentials.",
     Stage.GENERATE: "A cited answer could not be produced. Try rephrasing the question or retry later.",
 }
 
@@ -59,7 +59,8 @@ class RAGPipeline:
             QueryRewriter(client),
             ChromaRetriever(client, settings.chroma_path),
             Reranker(),
-            WebFallback(),
+            WebFallback(provider=settings.web_search_provider, backends=settings.ddgs_backends,
+                        tavily_api_key=settings.tavily_api_key),
             AnswerGenerator(client),
             settings.confidence_threshold,
         )
@@ -100,7 +101,7 @@ class RAGPipeline:
                     response.status = PipelineStatus.WEB_CONSENT_REQUIRED
                     response.message = (
                         "Internal relevance is too low. Submit a standalone public question "
-                        "with Allow web fallback to search DuckDuckGo."
+                        "with Allow web fallback to use the configured public search provider."
                     )
                     return response
                 stage = Stage.WEB_SEARCH

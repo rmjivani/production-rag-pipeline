@@ -1,0 +1,22 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at file:///private/tmp/cloudresolve-phase4-browser.mjs:67:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.13.0
+Metric values: [ 'INTERNAL_RAG', '0.990', '3,980 ms' ]
+Internal route, 0.50 meter, candidate and reranking tables, transformed query expander, and citation popover verified in Chrome.
+Public fallback, external citation https://en.wikipedia.org/wiki/Aurora_borealis, and snippet expander verified in Chrome.
+Conversation mode and reset control verified in Chrome.

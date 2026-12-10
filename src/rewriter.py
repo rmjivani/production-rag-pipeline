@@ -14,7 +14,10 @@ from src.schemas import ConversationTurn
 SYSTEM_PROMPT = """Rewrite the latest infrastructure question as a standalone retrieval query.
 If the latest question contains a reference such as it, they, their, those, or there, first check
 the most recent applicable turn. When the referent is clear, replace the reference explicitly
-with its meaning. A question with an unresolved reference is not standalone. For example, after
+with the most specific matching noun phrase from that turn. Keep the resource or component type
+and its identifying modifiers. For a phrase like “the billing team's alert rules,” the pronoun
+“they” refers to the alert rules, including their owner as a modifier. A question with an unresolved
+reference is not standalone. For example, after
 a question about a health check, rewrite “How often does it run?” as “How often does the health
 check run?” If the history is ambiguous, keep the wording. Preserve the question's intent and
 do not answer it or add facts.

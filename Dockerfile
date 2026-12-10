@@ -1,6 +1,6 @@
 FROM ghcr.io/astral-sh/uv:0.13.10 AS uv
 
-FROM python:3.11-slim
+FROM python:3.11-slim AS dependencies
 COPY --from=uv /uv /usr/local/bin/uv
 ENV UV_LINK_MODE=copy \
     UV_PYTHON_DOWNLOADS=never \
@@ -15,6 +15,12 @@ RUN uv sync --locked --no-dev --no-cache
 COPY src/ ./src/
 COPY knowledge_base/ ./knowledge_base/
 
+FROM dependencies AS test
+RUN uv sync --locked --no-cache
+COPY tests/ ./tests/
+CMD ["python", "-m", "pytest", "-v"]
+
+FROM dependencies AS runtime
 RUN groupadd --gid 10001 cloudresolve \
     && useradd --uid 10001 --gid 10001 --create-home cloudresolve \
     && mkdir -p /data/chroma /models \

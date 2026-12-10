@@ -1,0 +1,7 @@
+Before container recreation:
+{"unique_chunk_count": 35, "document_embedding_calls_on_open": 0, "stable_id_digest": "e24c121c8501bf79f2b1e16c988e85e12bba0a6068e0bb7b00788739734e3804", "checkpoint_bytes": 90870598, "chroma_path": "/data/chroma", "threshold": 0.5}
+After container recreation:
+{"unique_chunk_count": 35, "document_embedding_calls_on_open": 0, "stable_id_digest": "e24c121c8501bf79f2b1e16c988e85e12bba0a6068e0bb7b00788739734e3804", "checkpoint_bytes": 90870598, "chroma_path": "/data/chroma", "threshold": 0.5}
+production-rag-pipeline_model_cache /models
+production-rag-pipeline_chroma_data /data/chroma
+

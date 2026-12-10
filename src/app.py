@@ -171,7 +171,7 @@ def question_form(key: str, label: str) -> tuple[str, bool, bool]:
         internal = st.form_submit_button("Search", type="primary")
         public = st.form_submit_button(
             "Allow web fallback",
-            help="If internal confidence is low, send this exact question to DuckDuckGo. Use public text only.",
+            help="If internal confidence is low, send this exact question to public search. Use public text only.",
         )
     return question, internal or public, public
 
@@ -182,7 +182,7 @@ def main() -> None:
     st.title("CloudResolve")
     st.caption("Infrastructure knowledge assistant · Fictional enterprise demonstration")
     mode = st.sidebar.radio("Mode", ["Standard search", "Conversation"])
-    st.sidebar.caption("Allow web fallback sends only the typed question to DuckDuckGo when internal confidence is low.")
+    st.sidebar.caption("Allow web fallback sends only the typed question to public search when internal confidence is low.")
 
     if mode == "Standard search":
         question, submitted, allow_web = question_form("standard_search", "Infrastructure question")

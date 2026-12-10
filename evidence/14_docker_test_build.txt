@@ -1,0 +1,147 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.22kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 ...
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.10
+#3 DONE 1.4s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 1.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 171B 0.1s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 194.32kB 0.1s done
+#5 DONE 0.1s
+
+#6 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f
+#6 resolve ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f 0.1s done
+#6 DONE 0.1s
+
+#7 [dependencies 1/7] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#7 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.1s done
+#7 DONE 0.1s
+
+#8 [dependencies 3/7] WORKDIR /app
+#8 CACHED
+
+#9 [dependencies 4/7] COPY pyproject.toml uv.lock ./
+#9 CACHED
+
+#10 [dependencies 2/7] COPY --from=uv /uv /usr/local/bin/uv
+#10 CACHED
+
+#11 [dependencies 5/7] RUN uv sync --locked --no-dev --no-cache
+#11 CACHED
+
+#12 [dependencies 6/7] COPY src/ ./src/
+#12 DONE 0.3s
+
+#13 [dependencies 7/7] COPY knowledge_base/ ./knowledge_base/
+#13 DONE 0.1s
+
+#14 [test 1/2] RUN uv sync --locked --no-cache
+#14 2.917 Resolved 126 packages in 70ms
+#14 4.198 Prepared 3 packages in 787ms
+#14 4.305 Installed 3 packages in 106ms
+#14 4.305  + iniconfig==2.3.1
+#14 4.305  + pluggy==1.7.0
+#14 4.305  + pytest==9.2.0
+#14 DONE 4.3s
+
+#15 [test 2/2] COPY tests/ ./tests/
+#15 DONE 0.0s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 0.2s done
+#16 exporting manifest sha256:a51673cf9f71b30950f82c8c989010fd3bf6430880054fd545d337149b9e4e97 done
+#16 exporting config sha256:cbb08ca68ecd19e4c9aa9a83e6b177e6134f9f4be9b58480094b13eacfc2cc35 done
+#16 exporting attestation manifest sha256:a05515c43ffe27134725a4a9c6dca2bd7ce6c99347d483bb6f70a3e056f28bd3 done
+#16 exporting manifest list sha256:9fbf98728a4ac66fe8bc21bcdc58373bb89582a115ca16903f6aabcb77a66ec1 done
+#16 naming to docker.io/library/cloudresolve-tests:latest done
+#16 unpacking to docker.io/library/cloudresolve-tests:latest 0.1s done
+#16 DONE 0.3s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/nifjvqgc5bt58fkockrys9xxc
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.22kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 ...
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.10
+#3 DONE 0.7s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 171B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 181.91kB 0.0s done
+#5 DONE 0.0s
+
+#6 [dependencies 1/7] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#6 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#6 DONE 0.1s
+
+#7 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f
+#7 resolve ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f 0.0s done
+#7 DONE 0.1s
+
+#8 [dependencies 2/7] COPY --from=uv /uv /usr/local/bin/uv
+#8 CACHED
+
+#9 [dependencies 3/7] WORKDIR /app
+#9 CACHED
+
+#10 [dependencies 4/7] COPY pyproject.toml uv.lock ./
+#10 CACHED
+
+#11 [dependencies 5/7] RUN uv sync --locked --no-dev --no-cache
+#11 CACHED
+
+#12 [dependencies 6/7] COPY src/ ./src/
+#12 DONE 0.1s
+
+#13 [dependencies 7/7] COPY knowledge_base/ ./knowledge_base/
+#13 DONE 0.2s
+
+#14 [test 1/2] RUN uv sync --locked --no-cache
+#14 1.649 Resolved 126 packages in 72ms
+#14 2.428 Prepared 3 packages in 584ms
+#14 2.740 Installed 3 packages in 306ms
+#14 2.740  + iniconfig==2.3.1
+#14 2.740  + pluggy==1.7.0
+#14 2.740  + pytest==9.2.0
+#14 DONE 2.8s
+
+#15 [test 2/2] COPY tests/ ./tests/
+#15 DONE 0.1s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 0.3s done
+#16 exporting manifest sha256:9630a6ef44a46bce50555c30505685d53d2a302451bab87b031d15493d3ccc11 0.0s done
+#16 exporting config sha256:afec27ab413f1e4a70897837bd29a2455512638ac271c1bf7d81a8f42c18c78b 0.0s done
+#16 exporting attestation manifest sha256:b7f95c77c20efc18c2620d6bd6680f86c85ceca408715e5c13c6b083f2f5781f done
+#16 exporting manifest list sha256:af74740c98f120497ac37c034cc71938be19b637ae5de93c1614ebec2adacdd6 0.0s done
+#16 naming to docker.io/library/cloudresolve-tests:latest done
+#16 unpacking to docker.io/library/cloudresolve-tests:latest
+#16 unpacking to docker.io/library/cloudresolve-tests:latest 0.2s done
+#16 DONE 0.7s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/sq6ykzv9v1f5hjc8w976uuwob

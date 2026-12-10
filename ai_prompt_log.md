@@ -12,6 +12,12 @@ The verified baseline commit is `4e3fd5fb00c8c131f3fb4aee4ed7b2b882127e33`. The 
 
 The Phase 3 review traced the original source, reproduced genuine issues, and preserved the corrected tracked files in the actual Git diff. The reviewed suite passed 42 tests. Two real 24-query calibration runs found that 0.50 had no fallback classification errors and 0.55 incorrectly routed one in-domain query to fallback. The configured default is now 0.50. The live retest resolved the Kubernetes pronoun reference. External citations remain verified through offline tests because the sampled live searches returned no usable snippets. [Technical review](audit/phase3_review.md) · [Git diff](audit/phase3_changes.diff) · [pytest output](evidence/01_local_pytest.txt) · [Live calibration](evidence/03_calibration_phase3_measured.json)
 
+## Phase 4 evidence
+
+Live diagnostics traced the DuckDuckGo-only failure to an HTTP 202 response that DDGS reported as empty. The app now uses configurable DDGS engines and can optionally use Tavily with a separate key. Actual container search cited Wikipedia on one run, and EarthSky and Space.com on the final run. Numerical grounding now resolves selected sentence IDs to exact source text. The container reproduced the inclusive 400 ms trigger. The calibration corpus and scoring are unchanged, and the effective cutoff is 0.50. [Web diagnostics](evidence/07_web_provider_diagnostics.txt) · [First successful search](evidence/17_docker_live_retest.txt) · [Final live container output](evidence/20_docker_final_live.txt)
+
+The 49-case suite passed locally and in Docker. The Compose service passed health and HTTP checks and retained all 35 unique document IDs and its model checkpoint across container recreation. The final audit reports the actual verification results. [Local pytest](evidence/10_final_local_pytest.txt) · [Docker pytest](evidence/15_docker_pytest.txt) · [Persistence](evidence/18_docker_persistence.txt) · [Final rubric audit](audit/phase4_rubric.md)
+
 ## Exact initial prompt
 
 ~~~text

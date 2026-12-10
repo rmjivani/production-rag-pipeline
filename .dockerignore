@@ -7,3 +7,5 @@
 !src/*.py
 !knowledge_base/
 !knowledge_base/*.md
+!tests/
+!tests/*.py

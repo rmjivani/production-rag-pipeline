@@ -1,0 +1,572 @@
+Docker server 29.10.1
+Docker Compose version v5.8.1
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          12        3         8.204GB   4.642GB (56%)
+Containers      4         1         48.74MB   48.59MB (99%)
+Local Volumes   0         0         0B        0B
+Build Cache     143       0         15.53GB   7.314GB
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+ Image production-rag-pipeline-cloudresolve Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 614B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.05kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 ...
+
+#4 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.10
+#4 DONE 1.2s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 1.3s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 32B
+#5 transferring context: 149B done
+#5 DONE 0.0s
+
+#6 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f
+#6 resolve ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f 0.0s done
+#6 CACHED
+
+#7 [stage-1 1/8] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#7 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#7 CACHED
+
+#8 [internal] load build context
+#8 transferring context: 410.52kB 0.0s done
+#8 DONE 0.1s
+
+#9 [stage-1 2/8] COPY --from=uv /uv /usr/local/bin/uv
+#9 DONE 0.4s
+
+#10 [stage-1 3/8] WORKDIR /app
+#10 DONE 0.0s
+
+#11 [stage-1 4/8] COPY pyproject.toml uv.lock ./
+#11 DONE 0.0s
+
+#12 [stage-1 5/8] RUN uv sync --locked --no-dev --no-cache
+#12 0.656 Using CPython 3.11.18 interpreter at: /usr/local/bin/python3
+#12 0.656 Creating virtual environment at: .venv
+#12 0.663 Resolved 126 packages in 3ms
+#12 1.059 Downloading torch (162.8MiB)
+#12 1.115 Downloading tokenizers (3.4MiB)
+#12 1.115 Downloading pygments (1.2MiB)
+#12 1.116 Downloading aiohttp (1.8MiB)
+#12 1.119 Downloading sympy (6.0MiB)
+#12 1.121 Downloading streamlit (10.9MiB)
+#12 1.121 Downloading hf-xet (4.0MiB)
+#12 1.122 Downloading pydeck (10.9MiB)
+#12 1.122 Downloading scikit-learn (8.6MiB)
+#12 1.123 Downloading lxml (4.8MiB)
+#12 1.124 Downloading pydantic-core (2.0MiB)
+#12 1.125 Downloading kubernetes (7.2MiB)
+#12 1.126 Downloading openai (1.6MiB)
+#12 1.127 Downloading scipy (31.5MiB)
+#12 1.129 Downloading networkx (2.0MiB)
+#12 1.129 Downloading numpy (15.2MiB)
+#12 1.130 Downloading grpcio (6.9MiB)
+#12 1.130 Downloading transformers (13.4MiB)
+#12 1.131 Downloading pillow (6.2MiB)
+#12 1.131 Downloading onnxruntime (22.1MiB)
+#12 1.132 Downloading kernels (2.1MiB)
+#12 1.132 Downloading chromadb (21.6MiB)
+#12 1.133 Downloading pandas (11.2MiB)
+#12 1.133 Downloading uvloop (3.7MiB)
+#12 1.134 Downloading primp (6.1MiB)
+#12 1.134 Downloading pyarrow (49.4MiB)
+#12 19.13  Downloaded torch
+#12 41.06  Downloaded pygments
+#12 44.14  Downloaded openai
+#12 45.49  Downloaded aiohttp
+#12 47.03  Downloaded networkx
+#12 47.24  Downloaded pydantic-core
+#12 48.12  Downloaded kernels
+#12 58.40  Downloaded tokenizers
+#12 61.20  Downloaded uvloop
+#12 62.60  Downloaded hf-xet
+#12 68.05  Downloaded lxml
+#12 75.77  Downloaded sympy
+#12 76.35  Downloaded primp
+#12 78.83  Downloaded pillow
+#12 83.61  Downloaded grpcio
+#12 84.99  Downloaded kubernetes
+#12 89.39  Downloaded scikit-learn
+#12 98.12  Downloaded streamlit
+#12 99.09  Downloaded pydeck
+#12 101.0  Downloaded pandas
+#12 107.2  Downloaded transformers
+#12 111.3  Downloaded numpy
+#12 117.0  Downloaded chromadb
+#12 117.5  Downloaded onnxruntime
+#12 120.8  Downloaded scipy
+#12 125.6  Downloaded pyarrow
+#12 125.6 Prepared 120 packages in 2m 04s
+#12 166.9 error: Failed to install: torch-2.15.0+cpu-cp311-cp311-manylinux_2_28_aarch64.whl (torch==2.15.0+cpu)
+#12 166.9   cause: Failed to copy to `/app/.venv/lib/python3.11/site-packages/torch/lib/libtorch_python.so`
+#12 166.9   cause: failed to copy file from /tmp/.tmpovzCDI/archive-v0/pmFQX9WCcKFVwoSu/torch/lib/libtorch_python.so to /app/.venv/lib/python3.11/site-packages/torch/lib/.tmp99v1Ao: Read-only file system (os error 30)
+#12 ERROR: error committing h3xqog389bs33d7b2p61me0li: write /var/lib/docker/buildkit/containerd-overlayfs/metadata_v2.db: read-only file system
+------
+ > [stage-1 5/8] RUN uv sync --locked --no-dev --no-cache:
+107.2  Downloaded transformers
+111.3  Downloaded numpy
+117.0  Downloaded chromadb
+117.5  Downloaded onnxruntime
+120.8  Downloaded scipy
+125.6  Downloaded pyarrow
+125.6 Prepared 120 packages in 2m 04s
+166.9 error: Failed to install: torch-2.15.0+cpu-cp311-cp311-manylinux_2_28_aarch64.whl (torch==2.15.0+cpu)
+166.9   cause: Failed to copy to `/app/.venv/lib/python3.11/site-packages/torch/lib/libtorch_python.so`
+166.9   cause: failed to copy file from /tmp/.tmpovzCDI/archive-v0/pmFQX9WCcKFVwoSu/torch/lib/libtorch_python.so to /app/.venv/lib/python3.11/site-packages/torch/lib/.tmp99v1Ao: Read-only file system (os error 30)
+------
+Dockerfile:14
+
+--------------------
+
+  12 |     WORKDIR /app
+
+  13 |     COPY pyproject.toml uv.lock ./
+
+  14 | >>> RUN uv sync --locked --no-dev --no-cache
+
+  15 |     COPY src/ ./src/
+
+  16 |     COPY knowledge_base/ ./knowledge_base/
+
+--------------------
+
+failed to solve: error committing h3xqog389bs33d7b2p61me0li: write /var/lib/docker/buildkit/containerd-overlayfs/metadata_v2.db: read-only file system
+
+
+
+View build details: docker-desktop://dashboard/build/default/default/4h6n1jq1gipxt3p86d9uk2pan
+
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   228Gi   179Gi    18Gi    91%    1.5M  187M    1%   /System/Volumes/Data
+Active container: mcp-agent-tools (Up 2 minutes (healthy))
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          12        3         8.204GB   4.642GB (56%)
+Containers      4         1         48.74MB   48.59MB (99%)
+Local Volumes   0         0         0B        0B
+Build Cache     0         0         0B        0B
+ls: /Users/rizwan/.docker/desktop/vms/0/data/Docker.raw: No such file or directory
+  0B	/private/tmp/cloudresolve-uv-cache
+ 88M	/private/tmp/cloudresolve-phase3-models
+ Image production-rag-pipeline-cloudresolve Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 614B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.22kB 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.10
+#3 DONE 2.0s
+
+#4 [internal] load metadata for docker.io/library/python:3.11-slim
+#4 DONE 2.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context:
+#5 transferring context: 171B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 415.36kB 0.0s done
+#6 DONE 0.0s
+
+#7 [dependencies 1/7] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#7 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#7 DONE 0.1s
+
+#8 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f
+#8 resolve ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f 0.0s done
+#8 sha256:38e729637db61d9d6ef07263a45a09f636d9cad4c1a83481dfa92f4f6e18af9c 0B / 96B 0.2s
+#8 sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 0B / 18.60MB 0.2s
+#8 sha256:38e729637db61d9d6ef07263a45a09f636d9cad4c1a83481dfa92f4f6e18af9c 96B / 96B 0.2s done
+#8 sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 1.05MB / 18.60MB 0.6s
+#8 sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 2.10MB / 18.60MB 0.8s
+#8 sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 3.15MB / 18.60MB 1.1s
+#8 sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 4.19MB / 18.60MB 1.2s
+#8 sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 5.24MB / 18.60MB 1.4s
+#8 sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 6.29MB / 18.60MB 1.7s
+#8 sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 7.34MB / 18.60MB 2.0s
+#8 sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 8.39MB / 18.60MB 2.1s
+#8 sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 9.44MB / 18.60MB 2.3s
+#8 sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 10.49MB / 18.60MB 2.6s
+#8 sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 11.53MB / 18.60MB 2.7s
+#8 sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 12.58MB / 18.60MB 3.2s
+#8 sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 13.63MB / 18.60MB 3.5s
+#8 sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 14.68MB / 18.60MB 3.9s
+#8 sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 15.73MB / 18.60MB 4.4s
+#8 sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 16.78MB / 18.60MB 4.7s
+#8 sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 17.83MB / 18.60MB 5.1s
+#8 sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 18.60MB / 18.60MB 5.2s done
+#8 extracting sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4
+#8 extracting sha256:65439ef4a5045b393d266b95e7d5c5388128a8455aeeb48fd359869638f641d4 0.2s done
+#8 DONE 5.5s
+
+#8 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f
+#8 extracting sha256:38e729637db61d9d6ef07263a45a09f636d9cad4c1a83481dfa92f4f6e18af9c done
+#8 DONE 5.5s
+
+#9 [dependencies 2/7] COPY --from=uv /uv /usr/local/bin/uv
+#9 DONE 0.2s
+
+#10 [dependencies 3/7] WORKDIR /app
+#10 DONE 0.0s
+
+#11 [dependencies 4/7] COPY pyproject.toml uv.lock ./
+#11 DONE 0.0s
+
+#12 [dependencies 5/7] RUN uv sync --locked --no-dev --no-cache
+#12 0.390 Using CPython 3.11.18 interpreter at: /usr/local/bin/python3
+#12 0.390 Creating virtual environment at: .venv
+#12 0.396 Resolved 126 packages in 3ms
+#12 0.871 Downloading kubernetes (7.2MiB)
+#12 0.872 Downloading grpcio (6.9MiB)
+#12 0.873 Downloading hf-xet (4.0MiB)
+#12 0.873 Downloading tokenizers (3.4MiB)
+#12 0.892 Downloading torch (162.8MiB)
+#12 0.925 Downloading pandas (11.2MiB)
+#12 0.926 Downloading chromadb (21.6MiB)
+#12 0.927 Downloading primp (6.1MiB)
+#12 0.928 Downloading onnxruntime (22.1MiB)
+#12 0.928 Downloading sympy (6.0MiB)
+#12 0.929 Downloading scipy (31.5MiB)
+#12 0.929 Downloading uvloop (3.7MiB)
+#12 0.931 Downloading transformers (13.4MiB)
+#12 0.932 Downloading pyarrow (49.4MiB)
+#12 0.932 Downloading pillow (6.2MiB)
+#12 0.934 Downloading lxml (4.8MiB)
+#12 0.936 Downloading scikit-learn (8.6MiB)
+#12 0.936 Downloading pydantic-core (2.0MiB)
+#12 0.937 Downloading streamlit (10.9MiB)
+#12 0.937 Downloading openai (1.6MiB)
+#12 0.938 Downloading kernels (2.1MiB)
+#12 0.938 Downloading aiohttp (1.8MiB)
+#12 0.939 Downloading numpy (15.2MiB)
+#12 0.940 Downloading networkx (2.0MiB)
+#12 0.940 Downloading pygments (1.2MiB)
+#12 0.941 Downloading pydeck (10.9MiB)
+#12 17.19  Downloaded torch
+#12 35.12  Downloaded pygments
+#12 38.43  Downloaded openai
+#12 40.07  Downloaded aiohttp
+#12 42.03  Downloaded networkx
+#12 43.18  Downloaded kernels
+#12 43.19  Downloaded pydantic-core
+#12 49.86  Downloaded tokenizers
+#12 51.46  Downloaded uvloop
+#12 56.55  Downloaded hf-xet
+#12 63.95  Downloaded lxml
+#12 73.91  Downloaded sympy
+#12 76.27  Downloaded primp
+#12 76.27  Downloaded pillow
+#12 82.35  Downloaded kubernetes
+#12 82.40  Downloaded grpcio
+#12 90.70  Downloaded scikit-learn
+#12 97.58  Downloaded streamlit
+#12 97.93  Downloaded pydeck
+#12 98.28  Downloaded pandas
+#12 107.1  Downloaded transformers
+#12 112.1  Downloaded numpy
+#12 121.6  Downloaded chromadb
+#12 123.1  Downloaded onnxruntime
+#12 135.3  Downloaded scipy
+#12 143.9  Downloaded pyarrow
+#12 143.9 Prepared 120 packages in 2m 23s
+#12 155.8 Installed 120 packages in 11.95s
+#12 155.8  + aiohappyeyeballs==2.7.1
+#12 155.8  + aiohttp==3.14.5
+#12 155.8  + aiohttp-retry==2.9.1
+#12 155.8  + aiosignal==1.4.0
+#12 155.8  + altair==6.4.0
+#12 155.8  + annotated-doc==0.0.7
+#12 155.8  + annotated-types==0.8.0
+#12 155.8  + anyio==4.16.0
+#12 155.8  + attrs==26.1.0
+#12 155.8  + bcrypt==5.1.0
+#12 155.8  + build==1.6.1
+#12 155.8  + certifi==2026.11.20
+#12 155.8  + charset-normalizer==3.5.3
+#12 155.8  + chromadb==1.5.9
+#12 155.8  + click==8.5.1
+#12 155.8  + cloudpickle==3.1.3
+#12 155.8  + ddgs==9.16.1
+#12 155.8  + distro==1.9.0
+#12 155.8  + durationpy==0.12
+#12 155.8  + filelock==4.4.2
+#12 155.8  + flatbuffers==25.12.19
+#12 155.8  + frozenlist==1.8.0
+#12 155.8  + fsspec==2026.9.0
+#12 155.8  + googleapis-common-protos==1.76.0
+#12 155.8  + grpcio==1.86.0
+#12 155.8  + h11==0.16.0
+#12 155.8  + hf-xet==1.8.2
+#12 155.8  + httpcore==1.0.9
+#12 155.8  + httpcore2==2.18.1
+#12 155.8  + httptools==0.9.0
+#12 155.8  + httpx==0.29.0
+#12 155.8  + httpx2==2.18.1
+#12 155.8  + huggingface-hub==2.7.0
+#12 155.8  + idna==3.21
+#12 155.8  + importlib-resources==7.1.0
+#12 155.8  + itsdangerous==2.2.0
+#12 155.8  + jinja2==3.1.6
+#12 155.8  + jiter==0.19.0
+#12 155.8  + joblib==1.6.0
+#12 155.8  + jsonschema==4.26.0
+#12 155.8  + jsonschema-specifications==2025.9.1
+#12 155.8  + kernels==0.19.1
+#12 155.8  + kubernetes==37.0.3
+#12 155.8  + lxml==6.2.1
+#12 155.8  + markdown-it-py==4.3.0
+#12 155.8  + markupsafe==3.0.4
+#12 155.8  + mdurl==0.1.2
+#12 155.8  + mmh3==5.3.2
+#12 155.8  + mpmath==1.3.0
+#12 155.8  + multidict==7.2.1
+#12 155.8  + narwhals==2.31.0
+#12 155.8  + networkx==3.6.1
+#12 155.8  + numpy==2.4.6
+#12 155.8  + oauthlib==4.0.1
+#12 155.8  + onnxruntime==1.32.0
+#12 155.8  + openai==2.54.0
+#12 155.8  + opentelemetry-api==1.46.1
+#12 155.8  + opentelemetry-exporter-otlp-common==0.67b1
+#12 155.8  + opentelemetry-exporter-otlp-proto-common==1.46.1
+#12 155.8  + opentelemetry-exporter-otlp-proto-grpc==1.46.1
+#12 155.8  + opentelemetry-proto==1.46.1
+#12 155.8  + opentelemetry-sdk==1.46.1
+#12 155.8  + opentelemetry-semantic-conventions==0.67b1
+#12 155.8  + orjson==3.13.0
+#12 155.8  + overrides==7.7.0
+#12 155.8  + packaging==26.4
+#12 155.8  + pandas==3.1.2
+#12 155.8  + pillow==13.0.0
+#12 155.8  + primp==2.0.2
+#12 155.8  + propcache==0.5.4
+#12 155.8  + protobuf==7.37.0
+#12 155.8  + pyarrow==26.0.1
+#12 155.8  + pybase64==1.5.2
+#12 155.8  + pydantic==2.14.4
+#12 155.8  + pydantic-core==2.50.5
+#12 155.8  + pydantic-settings==2.16.4
+#12 155.8  + pydeck==0.9.3
+#12 155.8  + pygments==2.21.0
+#12 155.8  + pypika==0.51.1
+#12 155.8  + pyproject-hooks==1.3.3
+#12 155.8  + python-dateutil==4.0.0
+#12 155.8  + python-dotenv==1.2.4
+#12 155.8  + python-multipart==0.0.34
+#12 155.8  + pyyaml==6.0.4
+#12 155.8  + referencing==0.37.0
+#12 155.8  + regex==2026.12.10
+#12 155.8  + requests==2.34.2
+#12 155.8  + requests-oauthlib==2.0.0
+#12 155.8  + rich==15.0.0
+#12 155.8  + rpds-py==2026.9.1
+#12 155.8  + safetensors==0.8.0
+#12 155.8  + scikit-learn==1.9.1
+#12 155.8  + scipy==1.17.1
+#12 155.8  + sentence-transformers==5.7.0
+#12 155.8  + setuptools==84.2.1
+#12 155.8  + shellingham==1.5.4
+#12 155.8  + sniffio==1.3.1
+#12 155.8  + starlette==1.10.0
+#12 155.8  + streamlit==1.68.0
+#12 155.8  + sympy==1.14.0
+#12 155.8  + tenacity==9.2.1
+#12 155.8  + threadpoolctl==3.8.0
+#12 155.8  + tokenizers==0.23.3
+#12 155.8  + tomlkit==0.15.3
+#12 155.8  + torch==2.15.0+cpu
+#12 155.8  + tqdm==4.70.1
+#12 155.8  + transformers==5.27.0
+#12 155.8  + truststore==0.10.5
+#12 155.8  + typer==0.29.3
+#12 155.8  + typing-extensions==4.16.0
+#12 155.8  + typing-inspection==0.4.5
+#12 155.8  + tzdata==2026.6
+#12 155.8  + urllib3==2.8.0
+#12 155.8  + uvicorn==0.56.0
+#12 155.8  + uvloop==0.24.0
+#12 155.8  + watchdog==7.1.1
+#12 155.8  + watchfiles==1.3.0
+#12 155.8  + websocket-client==1.9.2
+#12 155.8  + websockets==17.4
+#12 155.8  + yarl==1.25.1
+#12 DONE 159.0s
+
+#13 [dependencies 6/7] COPY src/ ./src/
+#13 DONE 0.3s
+
+#14 [dependencies 7/7] COPY knowledge_base/ ./knowledge_base/
+#14 DONE 0.0s
+
+#15 [runtime 1/1] RUN groupadd --gid 10001 cloudresolve     && useradd --uid 10001 --gid 10001 --create-home cloudresolve     && mkdir -p /data/chroma /models     && chown -R cloudresolve:cloudresolve /data /models
+#15 DONE 0.9s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 45.5s done
+#16 exporting manifest sha256:971fb4d44c2c954cd81bb31bc9b3ec70b42bf5bd76bd025703a8fa54d1cd952d done
+#16 exporting config sha256:6bbfbe0ca9729413eeb2ff5b310f56cf71ff302fb14c57612da86f05057339aa 0.0s done
+#16 exporting attestation manifest sha256:26c0a0ef01898c076546b43f6328779992386be6bce65a3de510c0e0ef56abd5 done
+#16 exporting manifest list sha256:4d149cb36aa8a1f4f2a84e0da59cae05ca49e970566c309b50c28a00f9d09b6c done
+#16 naming to docker.io/library/production-rag-pipeline-cloudresolve:latest 0.0s done
+#16 unpacking to docker.io/library/production-rag-pipeline-cloudresolve:latest
+#16 unpacking to docker.io/library/production-rag-pipeline-cloudresolve:latest 14.7s done
+#16 DONE 60.4s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.1s
+ Image production-rag-pipeline-cloudresolve Built 
+ Image production-rag-pipeline-cloudresolve Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 614B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.22kB 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 ...
+
+#4 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.10
+#4 DONE 1.3s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 1.4s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 171B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [dependencies 1/7] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#7 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#7 DONE 0.0s
+
+#8 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f
+#8 resolve ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f 0.0s done
+#8 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 41.92kB 0.0s done
+#6 DONE 0.0s
+
+#9 [dependencies 2/7] COPY --from=uv /uv /usr/local/bin/uv
+#9 CACHED
+
+#10 [dependencies 3/7] WORKDIR /app
+#10 CACHED
+
+#11 [dependencies 4/7] COPY pyproject.toml uv.lock ./
+#11 CACHED
+
+#12 [dependencies 5/7] RUN uv sync --locked --no-dev --no-cache
+#12 CACHED
+
+#13 [dependencies 6/7] COPY src/ ./src/
+#13 DONE 0.1s
+
+#14 [dependencies 7/7] COPY knowledge_base/ ./knowledge_base/
+#14 DONE 0.0s
+
+#15 [runtime 1/1] RUN groupadd --gid 10001 cloudresolve     && useradd --uid 10001 --gid 10001 --create-home cloudresolve     && mkdir -p /data/chroma /models     && chown -R cloudresolve:cloudresolve /data /models
+#15 DONE 0.8s
+
+#16 exporting to image
+#16 exporting layers 0.1s done
+#16 exporting manifest sha256:750920bc9ebc79ea970aae97a2c632d5f9a2df779d2e9b6ad02594899c1e62cd 0.0s done
+#16 exporting config sha256:e4ff4ab245765fb8f04bb7113539a62b2887d35be73b4793c9c7fb6727997822 0.0s done
+#16 exporting attestation manifest sha256:7936c24232430641abf79e61b49e0e7f15d7e1cadc849ecc69c3fb94a7b5ae5b 0.0s done
+#16 exporting manifest list sha256:b522b85647bde2907882aa9a2069cfaad606368781a35f5b8ddd9645dfa42163 0.0s done
+#16 naming to docker.io/library/production-rag-pipeline-cloudresolve:latest done
+#16 unpacking to docker.io/library/production-rag-pipeline-cloudresolve:latest
+#16 unpacking to docker.io/library/production-rag-pipeline-cloudresolve:latest 0.1s done
+#16 DONE 0.3s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ Image production-rag-pipeline-cloudresolve Built 
+ Image production-rag-pipeline-cloudresolve Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 614B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.22kB 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 ...
+
+#4 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.10
+#4 DONE 1.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 1.3s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 171B 0.0s done
+#5 DONE 0.0s
+
+#6 [dependencies 1/7] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#6 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.1s done
+#6 DONE 0.1s
+
+#7 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f
+#7 resolve ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f 0.1s done
+#7 DONE 0.1s
+
+#8 [internal] load build context
+#8 transferring context: 4.76kB 0.0s done
+#8 DONE 0.0s
+
+#9 [dependencies 4/7] COPY pyproject.toml uv.lock ./
+#9 CACHED
+
+#10 [dependencies 2/7] COPY --from=uv /uv /usr/local/bin/uv
+#10 CACHED
+
+#11 [dependencies 3/7] WORKDIR /app
+#11 CACHED
+
+#12 [dependencies 5/7] RUN uv sync --locked --no-dev --no-cache
+#12 CACHED
+
+#13 [dependencies 6/7] COPY src/ ./src/
+#13 DONE 0.1s
+
+#14 [dependencies 7/7] COPY knowledge_base/ ./knowledge_base/
+#14 DONE 0.1s
+
+#15 [runtime 1/1] RUN groupadd --gid 10001 cloudresolve     && useradd --uid 10001 --gid 10001 --create-home cloudresolve     && mkdir -p /data/chroma /models     && chown -R cloudresolve:cloudresolve /data /models
+#15 DONE 0.8s
+
+#16 exporting to image
+#16 exporting layers 0.1s done
+#16 exporting manifest sha256:9f70ca0dfa0be61ec2201e882405312a346c9664c2510e33e2ddf4cb6310663f done
+#16 exporting config sha256:25d19b4eaf0845c3e89c84bc7fa48fad5b40be3c0fa55e26168596c3d581f2a8
+#16 exporting config sha256:25d19b4eaf0845c3e89c84bc7fa48fad5b40be3c0fa55e26168596c3d581f2a8 done
+#16 exporting attestation manifest sha256:47e5e2b5ad4b8b98ffe4837e299c8c250e4474cd152a6f9548d97b4a3f652e20 0.0s done
+#16 exporting manifest list sha256:d52cadcb4eb0ea9cbd6708179a94b1bb27c5bad7948f3898c3256a1aeaa19f00 0.0s done
+#16 naming to docker.io/library/production-rag-pipeline-cloudresolve:latest 0.0s done
+#16 unpacking to docker.io/library/production-rag-pipeline-cloudresolve:latest 0.1s done
+#16 DONE 0.3s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ Image production-rag-pipeline-cloudresolve Built 

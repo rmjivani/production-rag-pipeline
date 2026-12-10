@@ -1,0 +1,2 @@
+Changed only the effective CONFIDENCE_THRESHOLD assignment from 0.55 to 0.50.
+A Tavily key is not configured locally.

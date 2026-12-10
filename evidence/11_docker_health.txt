@@ -1,0 +1,33 @@
+ Volume production-rag-pipeline_model_cache Creating 
+ Network production-rag-pipeline_default Creating 
+ Volume production-rag-pipeline_chroma_data Creating 
+ Volume production-rag-pipeline_model_cache Created 
+ Volume production-rag-pipeline_chroma_data Created 
+ Network production-rag-pipeline_default Created 
+ Container production-rag-pipeline-cloudresolve-1 Creating 
+ Container production-rag-pipeline-cloudresolve-1 Created 
+ Container production-rag-pipeline-cloudresolve-1 Starting 
+ Container production-rag-pipeline-cloudresolve-1 Started 
+ Container production-rag-pipeline-cloudresolve-1 Waiting 
+ Container production-rag-pipeline-cloudresolve-1 Healthy 
+NAME                                     IMAGE                                  COMMAND                  SERVICE        CREATED         STATUS                   PORTS
+production-rag-pipeline-cloudresolve-1   production-rag-pipeline-cloudresolve   "python -m streamlit…"   cloudresolve   8 seconds ago   Up 5 seconds (healthy)   127.0.0.1:8521->8501/tcp
+okStreamlit root HTTP 200
+ Container production-rag-pipeline-cloudresolve-1 Recreate 
+ Container production-rag-pipeline-cloudresolve-1 Recreated 
+ Container production-rag-pipeline-cloudresolve-1 Starting 
+ Container production-rag-pipeline-cloudresolve-1 Started 
+ Container production-rag-pipeline-cloudresolve-1 Waiting 
+ Container production-rag-pipeline-cloudresolve-1 Healthy 
+NAME                                     IMAGE                                  COMMAND                  SERVICE        CREATED         STATUS                   PORTS
+production-rag-pipeline-cloudresolve-1   production-rag-pipeline-cloudresolve   "python -m streamlit…"   cloudresolve   7 seconds ago   Up 5 seconds (healthy)   127.0.0.1:8521->8501/tcp
+okStreamlit root HTTP 200
+ Container production-rag-pipeline-cloudresolve-1 Recreate 
+ Container production-rag-pipeline-cloudresolve-1 Recreated 
+ Container production-rag-pipeline-cloudresolve-1 Starting 
+ Container production-rag-pipeline-cloudresolve-1 Started 
+ Container production-rag-pipeline-cloudresolve-1 Waiting 
+ Container production-rag-pipeline-cloudresolve-1 Healthy 
+NAME                                     IMAGE                                  COMMAND                  SERVICE        CREATED          STATUS                   PORTS
+production-rag-pipeline-cloudresolve-1   production-rag-pipeline-cloudresolve   "python -m streamlit…"   cloudresolve   12 seconds ago   Up 9 seconds (healthy)   127.0.0.1:8521->8501/tcp
+Streamlit root HTTP 200

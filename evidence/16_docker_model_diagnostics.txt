@@ -1,0 +1,41 @@
+HF cache path /models/hub
+config.json /models/hub/models--cross-encoder--ms-marco-MiniLM-L-6-v2/snapshots/233902d25c440f23af6f7d6e94d2946bac0bee0a/config.json 794
+model.safetensors None None
+tokenizer.json /models/hub/models--cross-encoder--ms-marco-MiniLM-L-6-v2/snapshots/233902d25c440f23af6f7d6e94d2946bac0bee0a/tokenizer.json 711396
+tokenizer_config.json /models/hub/models--cross-encoder--ms-marco-MiniLM-L-6-v2/snapshots/233902d25c440f23af6f7d6e94d2946bac0bee0a/tokenizer_config.json 1330
+vocab.txt /models/hub/models--cross-encoder--ms-marco-MiniLM-L-6-v2/snapshots/233902d25c440f23af6f7d6e94d2946bac0bee0a/vocab.txt 231508
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+  File "/app/.venv/lib/python3.11/site-packages/sentence_transformers/util/decorators.py", line 160, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.11/site-packages/sentence_transformers/cross_encoder/model.py", line 186, in __init__
+    super().__init__(
+  File "/app/.venv/lib/python3.11/site-packages/sentence_transformers/base/model.py", line 222, in __init__
+    modules, self.module_kwargs = self._load_modules(
+                                  ^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.11/site-packages/sentence_transformers/base/model.py", line 1012, in _load_modules
+    return self._load_default_modules(model_name_or_path, **load_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.11/site-packages/sentence_transformers/cross_encoder/model.py", line 272, in _load_default_modules
+    transformer_model = Transformer(
+                        ^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.11/site-packages/sentence_transformers/util/decorators.py", line 87, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.11/site-packages/sentence_transformers/base/modules/transformer.py", line 654, in __init__
+    self.model = self._load_model(
+                 ^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.11/site-packages/sentence_transformers/base/modules/transformer.py", line 1836, in _load_model
+    return model_cls.from_pretrained(model_name_or_path, config=config, **model_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.11/site-packages/transformers/models/auto/auto_factory.py", line 471, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.11/site-packages/transformers/modeling_utils.py", line 4376, in from_pretrained
+    checkpoint_files, sharded_metadata = _get_resolved_checkpoint_files(
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.11/site-packages/transformers/modeling_utils.py", line 743, in _get_resolved_checkpoint_files
+    raise OSError(
+OSError: cross-encoder/ms-marco-MiniLM-L-6-v2 does not appear to have a file named pytorch_model.bin or model.safetensors.
+Resolved cached checkpoint bytes: 90870598
